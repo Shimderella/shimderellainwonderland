@@ -4,7 +4,6 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
-  height: 100dvh;
   z-index: 100;
   display: flex;
   align-items: center;
@@ -47,12 +46,12 @@
 
 .rabbit-cloud-transition.phase-cover .cloud-sky-backdrop {
   opacity: 1;
-  transition: opacity 0.85s ease 0.35s;
+  transition: opacity 0.95s ease 0.45s;
 }
 
 .rabbit-cloud-transition.phase-part .cloud-sky-backdrop {
   opacity: 0;
-  transition: opacity 0.85s ease 0.1s;
+  transition: opacity 0.75s ease 0.08s;
 }
 
 /* Sân khấu 12 đám mây */
@@ -70,8 +69,8 @@
   filter: drop-shadow(0 12px 24px rgba(102, 128, 186, 0.28));
   will-change: transform, opacity;
   transition:
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.65s ease;
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s ease;
 }
 
 /* 4 đám mây bên trái */
@@ -146,7 +145,7 @@
   left: 50%;
   width: max(48vw, 340px);
   transform: translate3d(-50%, -140%, 0) scale(0.92);
-  transition-delay: 0.14s;
+  transition-delay: 0.16s;
 }
 
 .cc-bot {
@@ -154,7 +153,7 @@
   left: 50%;
   width: max(52vw, 360px);
   transform: translate3d(-50%, 140%, 0) scale(0.92);
-  transition-delay: 0.18s;
+  transition-delay: 0.2s;
 }
 
 .cc-mid-l {
@@ -162,7 +161,7 @@
   left: 34%;
   width: max(46vw, 320px);
   transform: translate3d(-190%, -50%, 0) scale(0.88);
-  transition-delay: 0.24s;
+  transition-delay: 0.26s;
 }
 
 .cc-mid-r {
@@ -170,10 +169,10 @@
   left: 66%;
   width: max(46vw, 320px);
   transform: translate3d(90%, -50%, 0) scale(0.88);
-  transition-delay: 0.24s;
+  transition-delay: 0.26s;
 }
 
-/* Pha phủ kín màn hình (bắt đầu từ ~550ms) */
+/* Pha phủ kín màn hình (bắt đầu sớm từ 120ms, kín hoàn toàn khoảng ~1530ms) */
 .rabbit-cloud-transition.phase-cover .cl-1,
 .rabbit-cloud-transition.phase-cover .cl-2,
 .rabbit-cloud-transition.phase-cover .cl-3,
@@ -206,11 +205,35 @@
   transform: translate3d(-44%, -46%, 0) scale(1.38);
 }
 
-/* Pha rẽ mây mở ra màn hình mới (bắt đầu từ ~2420ms) */
+/* Pha rẽ mây mở ra màn hình mới (mây giữa tách ra trước, mây rìa mở theo sau) */
 .rabbit-cloud-transition.phase-part .cloud-piece {
   transition:
-    transform 1.1s cubic-bezier(0.32, 0.08, 0.22, 1),
-    opacity 0.9s ease 0.18s;
+    transform 1.05s cubic-bezier(0.32, 0.08, 0.22, 1),
+    opacity 0.85s ease 0.16s;
+}
+
+.rabbit-cloud-transition.phase-part .cc-mid-l {
+  opacity: 0;
+  transform: translate3d(-210%, -50%, 0) scale(1.1);
+  transition-delay: 0s;
+}
+
+.rabbit-cloud-transition.phase-part .cc-mid-r {
+  opacity: 0;
+  transform: translate3d(110%, -50%, 0) scale(1.1);
+  transition-delay: 0s;
+}
+
+.rabbit-cloud-transition.phase-part .cc-top {
+  opacity: 0;
+  transform: translate3d(-50%, -150%, 0) scale(1.06);
+  transition-delay: 0.04s;
+}
+
+.rabbit-cloud-transition.phase-part .cc-bot {
+  opacity: 0;
+  transform: translate3d(-50%, 150%, 0) scale(1.06);
+  transition-delay: 0.04s;
 }
 
 .rabbit-cloud-transition.phase-part .cl-1,
@@ -219,6 +242,7 @@
 .rabbit-cloud-transition.phase-part .cl-4 {
   opacity: 0;
   transform: translate3d(-135%, 0, 0) scale(1.04);
+  transition-delay: 0.08s;
 }
 
 .rabbit-cloud-transition.phase-part .cr-1,
@@ -227,39 +251,20 @@
 .rabbit-cloud-transition.phase-part .cr-4 {
   opacity: 0;
   transform: translate3d(135%, 0, 0) scale(1.04);
-}
-
-.rabbit-cloud-transition.phase-part .cc-top {
-  opacity: 0;
-  transform: translate3d(-50%, -150%, 0) scale(1.06);
-}
-
-.rabbit-cloud-transition.phase-part .cc-bot {
-  opacity: 0;
-  transform: translate3d(-50%, 150%, 0) scale(1.06);
-}
-
-.rabbit-cloud-transition.phase-part .cc-mid-l {
-  opacity: 0;
-  transform: translate3d(-210%, -50%, 0) scale(1.1);
-}
-
-.rabbit-cloud-transition.phase-part .cc-mid-r {
-  opacity: 0;
-  transform: translate3d(110%, -50%, 0) scale(1.1);
+  transition-delay: 0.08s;
 }
 
 /* Nhân vật Thỏ Trắng nằm phía trước các đám mây */
 .rabbit-actor {
   position: relative;
   z-index: 3;
-  width: clamp(200px, 30vmin, 300px);
+  width: clamp(150px, 26vmin, 240px);
   aspect-ratio: 1;
   opacity: 0;
   pointer-events: none;
   transform-origin: center center;
   will-change: transform, opacity;
-  filter: drop-shadow(0 16px 32px rgba(46, 35, 64, 0.28));
+  filter: drop-shadow(0 14px 28px rgba(46, 35, 64, 0.28));
 }
 
 .rabbit-svg {
@@ -284,135 +289,107 @@
   transform-origin: center center;
 }
 
-/* ===== BẢN 1: PC / MÀN HÌNH NGANG (>= 769px) ===== */
 .rabbit-actor.is-hopping {
-  animation: rabbitPeekAndChargeDesktop 2.3s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  animation: rabbitPeekAndHop 2.1s linear forwards;
 }
 
 .rabbit-actor.is-hopping .rabbit-ear-back {
-  animation: earBounceBack 0.42s ease-in-out infinite alternate;
+  animation: earBounceBack 0.36s ease-in-out infinite alternate;
 }
 
 .rabbit-actor.is-hopping .rabbit-ear-front {
-  animation: earBounceFront 0.38s ease-in-out infinite alternate;
+  animation: earBounceFront 0.32s ease-in-out infinite alternate;
 }
 
 .rabbit-actor.is-hopping .rabbit-eye {
-  animation: rabbitBlink 1.5s ease-in-out infinite;
+  animation: rabbitBlink 2.1s ease-in-out 1;
 }
 
-@keyframes rabbitPeekAndChargeDesktop {
+@keyframes rabbitPeekAndHop {
+  /* Ẩn ngoài góc dưới-trái */
   0% {
     opacity: 0;
-    transform: translate3d(-12vw, 48vh, 0) scale(0.48) rotate(-8deg);
+    transform: translate3d(-38vw, 56vh, 0) scale(0.75, 0.75) rotate(-14deg);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  12% {
+  /* Lú đầu lên ở rìa dưới-trái (né vùng thẻ profile & nút GO) */
+  13% {
     opacity: 1;
-    transform: translate3d(-9vw, 24vh, 0) scale(0.68) rotate(-2deg);
+    transform: translate3d(-33vw, 26vh, 0) scale(0.86, 0.86) rotate(-4deg);
+    animation-timing-function: ease-in-out;
   }
-  24% {
+  /* Nghiêng đầu tò mò khựng nhịp ngắn */
+  23% {
     opacity: 1;
-    transform: translate3d(-6vw, 18vh, 0) scale(0.74) rotate(5deg);
+    transform: translate3d(-32.5vw, 27vh, 0) scale(0.86, 0.86) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
   }
-  40% {
+  /* Nhún thấp lấy đà (giữ chân chạm nền) */
+  30% {
     opacity: 1;
-    transform: translate3d(-2vw, -4vh, 0) scale(1.02) rotate(-5deg);
+    transform: translate3d(-32vw, 29.5vh, 0) scale(0.95, 0.72) rotate(-6deg);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
-  56% {
+  /* Bật nhảy cung tròn nhịp 1 vào giữa-trái */
+  43% {
     opacity: 1;
-    transform: translate3d(2vw, 6vh, 0) scale(1.38) rotate(4deg);
+    transform: translate3d(-18vw, 3vh, 0) scale(0.94, 1.08) rotate(10deg);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   }
-  72% {
+  /* Đáp xuống gần giữa hơn */
+  55% {
     opacity: 1;
-    transform: translate3d(0, -4vh, 0) scale(2.15) rotate(-3deg);
+    transform: translate3d(-5vw, 20vh, 0) scale(1.22, 0.96) rotate(-4deg);
+    animation-timing-function: ease-in-out;
   }
-  86% {
+  /* Co người chuẩn bị lao thẳng vào màn hình */
+  62% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(4.1) rotate(1deg);
+    transform: translate3d(-3vw, 22vh, 0) scale(1.36, 0.88) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   }
-  96% {
+  /* Phóng vào tâm trong khi 12 đám mây đã ôm kín khung hình */
+  78% {
+    opacity: 1;
+    transform: translate3d(0vw, 0vh, 0) scale(2.45, 2.45) rotate(-2deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* Phóng to vượt khung kính */
+  92% {
     opacity: 0.92;
-    transform: translate3d(0, -2vh, 0) scale(6.4) rotate(0deg);
+    transform: translate3d(0vw, 0vh, 0) scale(4.8, 4.8) rotate(0deg);
+    animation-timing-function: ease-out;
   }
+  /* Tan mượt vào nền mây sáng */
   100% {
     opacity: 0;
-    transform: translate3d(0, -2vh, 0) scale(7.2) rotate(0deg);
-  }
-}
-
-/* ===== BẢN 2: ĐIỆN THOẠI / MÀN HÌNH DỌC (<= 768px) ===== */
-@media (max-width: 768px) {
-  .rabbit-actor {
-    width: clamp(180px, 46vw, 250px);
-  }
-
-  .rabbit-actor.is-hopping {
-    animation: rabbitPeekAndChargeMobile 2.3s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
-  }
-
-  @keyframes rabbitPeekAndChargeMobile {
-    0% {
-      opacity: 0;
-      transform: translate3d(-22vw, 44vh, 0) scale(0.45) rotate(-10deg);
-    }
-    12% {
-      opacity: 1;
-      transform: translate3d(-14vw, 22vh, 0) scale(0.65) rotate(-3deg);
-    }
-    24% {
-      opacity: 1;
-      transform: translate3d(-8vw, 16vh, 0) scale(0.7) rotate(5deg);
-    }
-    40% {
-      opacity: 1;
-      transform: translate3d(-3vw, -2vh, 0) scale(0.95) rotate(-5deg);
-    }
-    56% {
-      opacity: 1;
-      transform: translate3d(4vw, 6vh, 0) scale(1.25) rotate(4deg);
-    }
-    72% {
-      opacity: 1;
-      transform: translate3d(0, -3vh, 0) scale(1.95) rotate(-3deg);
-    }
-    86% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(3.55) rotate(1deg);
-    }
-    96% {
-      opacity: 0.92;
-      transform: translate3d(0, -2vh, 0) scale(5.4) rotate(0deg);
-    }
-    100% {
-      opacity: 0;
-      transform: translate3d(0, -2vh, 0) scale(6.2) rotate(0deg);
-    }
+    transform: translate3d(0vw, 0vh, 0) scale(6.2, 6.2) rotate(0deg);
   }
 }
 
 @keyframes earBounceBack {
   from {
-    transform: rotate(-6deg);
+    transform: rotate(-7deg);
   }
   to {
-    transform: rotate(9deg);
+    transform: rotate(10deg);
   }
 }
 
 @keyframes earBounceFront {
   from {
-    transform: rotate(7deg);
+    transform: rotate(8deg);
   }
   to {
-    transform: rotate(-8deg);
+    transform: rotate(-9deg);
   }
 }
 
 @keyframes rabbitBlink {
-  0%, 44%, 52%, 100% {
+  0%, 15%, 21%, 100% {
     transform: scaleY(1);
   }
-  48% {
-    transform: scaleY(0.12);
+  18% {
+    transform: scaleY(0.1);
   }
 }
