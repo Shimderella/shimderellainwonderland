@@ -9,50 +9,216 @@
     <div class="map-viewport" id="mapViewport">
       <div class="map-canvas" id="mapCanvas">
         <img src="images/map.png" alt="Bản đồ The Wonderland" class="map-base" draggable="false" />
-        <img src="images/imperial-citadel.png" alt="" class="map-layer layer-citadel" id="layerCitadel" draggable="false" aria-hidden="true" />
-        <img src="images/wanderers-library.png" alt="" class="map-layer layer-library" id="layerLibrary" draggable="false" aria-hidden="true" />
+        <img src="images/imperial-citadel.png" alt="" class="map-layer layer-citadel" id="layerCitadel"
+          draggable="false" aria-hidden="true" />
+        <img src="images/wanderers-library.png" alt="" class="map-layer layer-library" id="layerLibrary"
+          draggable="false" aria-hidden="true" />
+
+        <!-- Lớp khí quyển: mây mờ nhìn xuyên thấu, dải gió & hạt sương bay trái -> phải -->
+        <div class="map-atmosphere" aria-hidden="true">
+          <!-- 6 đám mây mờ (khác hình dáng, độ trong suốt, tốc độ) -->
+          <div class="cloud-track cloud-1">
+            <svg class="cloud-svg" viewBox="0 0 520 190">
+              <defs>
+                <radialGradient id="mcGrad1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+                  <stop offset="48%" stop-color="#f2f8ff" stop-opacity="0.46" />
+                  <stop offset="100%" stop-color="#e8f3ff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="130" cy="112" rx="110" ry="56" fill="url(#mcGrad1)" />
+              <ellipse cx="255" cy="96" rx="135" ry="70" fill="url(#mcGrad1)" />
+              <ellipse cx="385" cy="116" rx="120" ry="54" fill="url(#mcGrad1)" />
+              <ellipse cx="205" cy="72" rx="102" ry="50" fill="url(#mcGrad1)" />
+              <ellipse cx="322" cy="76" rx="110" ry="52" fill="url(#mcGrad1)" />
+            </svg>
+          </div>
+
+          <div class="cloud-track cloud-2">
+            <svg class="cloud-svg" viewBox="0 0 560 180">
+              <defs>
+                <radialGradient id="mcGrad2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+                  <stop offset="52%" stop-color="#eff6ff" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="#e2effd" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="140" cy="106" rx="130" ry="52" fill="url(#mcGrad2)" />
+              <ellipse cx="285" cy="92" rx="160" ry="64" fill="url(#mcGrad2)" />
+              <ellipse cx="430" cy="108" rx="120" ry="50" fill="url(#mcGrad2)" />
+              <ellipse cx="215" cy="72" rx="120" ry="46" fill="url(#mcGrad2)" />
+              <ellipse cx="362" cy="74" rx="128" ry="48" fill="url(#mcGrad2)" />
+            </svg>
+          </div>
+
+          <div class="cloud-track cloud-3">
+            <svg class="cloud-svg" viewBox="0 0 480 175">
+              <defs>
+                <radialGradient id="mcGrad3" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86" />
+                  <stop offset="50%" stop-color="#f5f9ff" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#eaf3ff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="115" cy="102" rx="100" ry="48" fill="url(#mcGrad3)" />
+              <ellipse cx="222" cy="90" rx="115" ry="60" fill="url(#mcGrad3)" />
+              <ellipse cx="355" cy="104" rx="114" ry="50" fill="url(#mcGrad3)" />
+              <ellipse cx="184" cy="68" rx="85" ry="46" fill="url(#mcGrad3)" />
+              <ellipse cx="310" cy="72" rx="92" ry="46" fill="url(#mcGrad3)" />
+            </svg>
+          </div>
+
+          <div class="cloud-track cloud-4">
+            <svg class="cloud-svg is-flipped" viewBox="0 0 560 180">
+              <defs>
+                <radialGradient id="mcGrad4" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.82" />
+                  <stop offset="52%" stop-color="#f2f7ff" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#e5f0fc" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="140" cy="106" rx="130" ry="52" fill="url(#mcGrad4)" />
+              <ellipse cx="285" cy="92" rx="160" ry="64" fill="url(#mcGrad4)" />
+              <ellipse cx="430" cy="108" rx="120" ry="50" fill="url(#mcGrad4)" />
+              <ellipse cx="215" cy="72" rx="120" ry="46" fill="url(#mcGrad4)" />
+              <ellipse cx="362" cy="74" rx="128" ry="48" fill="url(#mcGrad4)" />
+            </svg>
+          </div>
+
+          <div class="cloud-track cloud-5">
+            <svg class="cloud-svg is-flipped" viewBox="0 0 480 175">
+              <defs>
+                <radialGradient id="mcGrad5" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.84" />
+                  <stop offset="50%" stop-color="#f3f8ff" stop-opacity="0.44" />
+                  <stop offset="100%" stop-color="#e6f1fc" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="115" cy="102" rx="100" ry="48" fill="url(#mcGrad5)" />
+              <ellipse cx="222" cy="90" rx="115" ry="60" fill="url(#mcGrad5)" />
+              <ellipse cx="355" cy="104" rx="114" ry="50" fill="url(#mcGrad5)" />
+              <ellipse cx="184" cy="68" rx="85" ry="46" fill="url(#mcGrad5)" />
+              <ellipse cx="310" cy="72" rx="92" ry="46" fill="url(#mcGrad5)" />
+            </svg>
+          </div>
+
+          <div class="cloud-track cloud-6">
+            <svg class="cloud-svg" viewBox="0 0 520 190">
+              <defs>
+                <radialGradient id="mcGrad6" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffef9" stop-opacity="0.82" />
+                  <stop offset="50%" stop-color="#f0f7ff" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="#e4f0fb" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="130" cy="112" rx="110" ry="56" fill="url(#mcGrad6)" />
+              <ellipse cx="255" cy="96" rx="135" ry="70" fill="url(#mcGrad6)" />
+              <ellipse cx="385" cy="116" rx="120" ry="54" fill="url(#mcGrad6)" />
+              <ellipse cx="205" cy="72" rx="102" ry="50" fill="url(#mcGrad6)" />
+              <ellipse cx="322" cy="76" rx="110" ry="52" fill="url(#mcGrad6)" />
+            </svg>
+          </div>
+
+          <!-- 5 luồng gió uốn lượn mảnh (có xoáy nhẹ ở đầu luồng) -->
+          <div class="wind-gust wind-1">
+            <svg class="wind-svg" viewBox="0 0 420 90">
+              <defs>
+                <linearGradient id="mwGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="28%" stop-color="#ffffff" stop-opacity="0.72" />
+                  <stop offset="72%" stop-color="#e6f4ff" stop-opacity="0.62" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="wind-path" pathLength="100" stroke="url(#mwGrad1)"
+                d="M 8 56 C 85 52, 145 26, 228 34 C 288 40, 326 60, 378 48 C 402 42, 412 24, 396 16 C 382 9, 370 20, 378 30" />
+            </svg>
+          </div>
+
+          <div class="wind-gust wind-2">
+            <svg class="wind-svg" viewBox="0 0 420 90">
+              <defs>
+                <linearGradient id="mwGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="30%" stop-color="#ffffff" stop-opacity="0.68" />
+                  <stop offset="70%" stop-color="#e8f5ff" stop-opacity="0.58" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="wind-path" pathLength="100" stroke="url(#mwGrad2)"
+                d="M 10 42 C 92 18, 178 66, 270 38 C 330 20, 372 32, 410 26" />
+              <path class="wind-path is-secondary" pathLength="100" stroke="url(#mwGrad2)"
+                d="M 38 62 C 122 40, 206 80, 298 56 C 348 42, 382 48, 408 44" />
+            </svg>
+          </div>
+
+          <div class="wind-gust wind-3">
+            <svg class="wind-svg" viewBox="0 0 420 90">
+              <defs>
+                <linearGradient id="mwGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="28%" stop-color="#ffffff" stop-opacity="0.7" />
+                  <stop offset="74%" stop-color="#eef8ff" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="wind-path" pathLength="100" stroke="url(#mwGrad3)"
+                d="M 12 46 C 90 62, 162 20, 244 34 C 308 45, 344 72, 386 58 C 408 50, 412 32, 396 26 C 383 21, 374 32, 382 40" />
+            </svg>
+          </div>
+
+          <div class="wind-gust wind-4">
+            <svg class="wind-svg" viewBox="0 0 420 90">
+              <defs>
+                <linearGradient id="mwGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="28%" stop-color="#fffef9" stop-opacity="0.64" />
+                  <stop offset="72%" stop-color="#e9f4ff" stop-opacity="0.54" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="wind-path" pathLength="100" stroke="url(#mwGrad4)"
+                d="M 8 52 C 98 28, 194 72, 296 42 C 348 26, 384 36, 412 30" />
+              <path class="wind-path is-secondary" pathLength="100" stroke="url(#mwGrad4)"
+                d="M 42 70 C 132 50, 222 82, 318 60 C 362 50, 388 54, 410 48" />
+            </svg>
+          </div>
+
+          <div class="wind-gust wind-5">
+            <svg class="wind-svg" viewBox="0 0 420 90">
+              <defs>
+                <linearGradient id="mwGrad5" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="26%" stop-color="#ffffff" stop-opacity="0.68" />
+                  <stop offset="74%" stop-color="#edf7ff" stop-opacity="0.56" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="wind-path" pathLength="100" stroke="url(#mwGrad5)"
+                d="M 10 54 C 84 44, 152 68, 232 46 C 296 28, 342 22, 384 32 C 406 38, 410 56, 394 62 C 380 68, 370 56, 378 46" />
+            </svg>
+          </div>
+
+          <!-- 6 hạt sương sáng bay lơ lửng theo gió -->
+          <span class="wind-mote mote-1"></span>
+          <span class="wind-mote mote-2"></span>
+          <span class="wind-mote mote-3"></span>
+          <span class="wind-mote mote-4"></span>
+          <span class="wind-mote mote-5"></span>
+          <span class="wind-mote mote-6"></span>
+        </div>
 
         <svg class="map-hotspots" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <polygon
-            class="hotspot"
-            data-building="citadel"
-            tabindex="0"
-            role="button"
-            aria-label="Imperial Citadel"
-            points="52,23.5 60,26 65,33 69,41 68.5,52 66,62 60,69 49,71.5 39,71 34.5,64 32,53 33.5,41 37,32 44,27"
-          />
-          <polygon
-            class="hotspot"
-            data-building="library"
-            tabindex="0"
-            role="button"
-            aria-label="Wanderer's Library"
-            points="84,12 88,6 94.5,4 100,8.5 100,20 97.5,23.3 88,22.8 84,18"
-          />
-          <polygon
-            class="hotspot hotspot-unknown"
-            data-building="unknownNW"
-            tabindex="0"
-            role="button"
-            aria-label="Vùng đất bí ẩn phía Tây Bắc"
-            points="6,4 32,4 34,26 24,32 13,32 6,24"
-          />
-          <polygon
-            class="hotspot hotspot-unknown"
-            data-building="unknownSW"
-            tabindex="0"
-            role="button"
-            aria-label="Vùng đất bí ẩn phía Tây Nam"
-            points="0,72 24,78 36,83 36,88 34,100 0,100"
-          />
-          <polygon
-            class="hotspot hotspot-unknown"
-            data-building="unknownSE"
-            tabindex="0"
-            role="button"
-            aria-label="Vùng đất bí ẩn phía Đông Nam"
-            points="44,86 64,77 77,78 90,79 100,84 100,100 43,100"
-          />
+          <polygon class="hotspot" data-building="citadel" tabindex="0" role="button" aria-label="Imperial Citadel"
+            points="52,23.5 60,26 65,33 69,41 68.5,52 66,62 60,69 49,71.5 39,71 34.5,64 32,53 33.5,41 37,32 44,27" />
+          <polygon class="hotspot" data-building="library" tabindex="0" role="button" aria-label="Wanderer's Library"
+            points="84,12 88,6 94.5,4 100,8.5 100,20 97.5,23.3 88,22.8 84,18" />
+          <polygon class="hotspot hotspot-unknown" data-building="unknownNW" tabindex="0" role="button"
+            aria-label="Vùng đất bí ẩn phía Tây Bắc" points="6,4 32,4 34,26 24,32 13,32 6,24" />
+          <polygon class="hotspot hotspot-unknown" data-building="unknownSW" tabindex="0" role="button"
+            aria-label="Vùng đất bí ẩn phía Tây Nam" points="0,72 24,78 36,83 36,88 34,100 0,100" />
+          <polygon class="hotspot hotspot-unknown" data-building="unknownSE" tabindex="0" role="button"
+            aria-label="Vùng đất bí ẩn phía Đông Nam" points="44,86 64,77 77,78 90,79 100,84 100,100 43,100" />
         </svg>
       </div>
     </div>

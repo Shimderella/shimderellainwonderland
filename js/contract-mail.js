@@ -1,7 +1,7 @@
-// Xử lý gửi Văn chỉ Hoàng gia nền qua FormSubmit AJAX & tạo link mailto: dự phòng
-import { CONTACT_EMAIL, FORMSUBMIT_AJAX_URL, MAIL_DEFAULTS } from "./config.js";
+// Xử lý gửi Văn chỉ Hoàng gia thẳng vào Gmail qua Google Apps Script Web App
+import { CONTACT_EMAIL, MAIL_ENDPOINT_URL, MAIL_DEFAULTS } from "./config.js";
 
-const REQUEST_TIMEOUT_MS = 40000;
+const REQUEST_TIMEOUT_MS = 25000;
 
 function normalizeText(value) {
   return String(value ?? "").trim();
@@ -39,17 +39,6 @@ export function buildMailtoHref({
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 }
 
-/**
- * Gửi email nền qua FormSubmit AJAX. Không ném lỗi ra ngoài để luồng hiệu ứng không bị gián đoạn.
- * @returns {Promise<{
- *   ok: boolean,
- *   skipped?: boolean,
- *   needsActivation?: boolean,
- *   reason?: "timeout"|"network"|"http"|"activation"|"rejected",
- *   serverMessage?: string,
- *   mailtoHref: string
- * }>}
- */
 export async function sendContractMail({
   email = "",
   wishes = "",
@@ -68,60 +57,60 @@ export async function sendContractMail({
 
   const mailtoHref = buildMailtoHref(cleanData);
 
-  // Bẫy chống bot: nếu ô ẩn _honey bị điền thì giả lập thành công và không gửi request
   if (normalizeText(honey)) {
     return { ok: true, skipped: true, mailtoHref };
   }
 
-  // Dùng FormData để trình duyệt gửi trực tiếp, tránh vòng CORS preflight (OPTIONS)
-  const formData = new FormData();
-  formData.append("_subject", MAIL_DEFAULTS.subject);
-  formData.append("_template", MAIL_DEFAULTS.template);
-  formData.append("_captcha", MAIL_DEFAULTS.captcha);
-  formData.append("_replyto", cleanData.email);
-  formData.append("_honey", "");
-  formData.append("Landlord Email", cleanData.email);
-  formData.append("Wishes", cleanData.wishes);
-  formData.append(
-    "How would you like it to be done?",
-    cleanData.how || "(Not specified)"
-  );
-  formData.append("Signed by", cleanData.signature || "(Unsigned)");
-  formData.append("Date", cleanData.dateText);
+  if (!MAIL_ENDPOINT_URL || !MAIL_ENDPOINT_URL.startsWith("https://")) {
+    console.warn("[contract-mail] Chưa cấu hình MAIL_ENDPOINT_URL hợp lệ trong js/config.js");
+    return {
+      ok: false,
+      reason: "rejected",
+      serverMessage: "Chưa cấu hình URL Web App.",
+      mailtoHref,
+    };
+  }
+
+  const payload = {
+    subject: MAIL_DEFAULTS.subject,
+    email: cleanData.email,
+    wishes: cleanData.wishes,
+    how: cleanData.how,
+    signature: cleanData.signature,
+    dateText: cleanData.dateText,
+    honey: normalizeText(honey),
+  };
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
-    const response = await fetch(FORMSUBMIT_AJAX_URL, {
+    // Dùng text/plain để tránh bước hỏi trước CORS OPTIONS (Apps Script không xử lý OPTIONS)
+    const response = await fetch(MAIL_ENDPOINT_URL, {
       method: "POST",
       headers: {
-        Accept: "application/json",
+        "Content-Type": "text/plain;charset=utf-8",
       },
-      body: formData,
+      body: JSON.stringify(payload),
       signal: controller.signal,
     });
 
-    const data = await response.json().catch(() => ({}));
-    const serverMessage = normalizeText(data?.message);
-    const isActivationMessage = /activat|confirm|verif/i.test(serverMessage);
-    const isSuccess = data?.success === true || data?.success === "true";
-
-    if (response.ok && isSuccess) {
-      return { ok: true, serverMessage, mailtoHref };
+    const rawText = await response.text();
+    let data = {};
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      console.warn("[contract-mail] Phản hồi không phải JSON:", {
+        status: response.status,
+        preview: rawText.slice(0, 200),
+      });
     }
 
-    if (isActivationMessage) {
-      return {
-        ok: false,
-        needsActivation: true,
-        reason: "activation",
-        serverMessage,
-        mailtoHref,
-      };
+    if (response.ok && data?.ok === true) {
+      return { ok: true, mailtoHref };
     }
 
-    console.warn("[contract-mail] FormSubmit rejected:", {
+    console.warn("[contract-mail] Gửi mail thất bại:", {
       status: response.status,
       data,
     });
@@ -129,13 +118,12 @@ export async function sendContractMail({
     return {
       ok: false,
       reason: response.ok ? "rejected" : "http",
-      serverMessage,
+      serverMessage: normalizeText(data?.message),
       mailtoHref,
     };
   } catch (error) {
     const isTimeout = error?.name === "AbortError";
-    console.warn("[contract-mail] Request failed:", {
-      url: FORMSUBMIT_AJAX_URL,
+    console.warn("[contract-mail] Lỗi kết nối:", {
       reason: isTimeout ? "timeout" : "network",
       error,
     });

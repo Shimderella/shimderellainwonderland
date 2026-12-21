@@ -1,0 +1,327 @@
+/* ===== LỚP KHÍ QUYỂN TRÊN BẢN ĐỒ: MÂY MỜ, GIÓ & HẠT SƯƠNG ===== */
+.map-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- Mây mờ nhìn xuyên thấu bay trái -> phải --- */
+.cloud-track {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  --start-x: -50%;
+  --end-x: 104%;
+  will-change: transform;
+  animation: mapCloudDrift var(--drift-duration, 56s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.cloud-svg {
+  display: block;
+  width: var(--cloud-width, 44%);
+  height: auto;
+  opacity: var(--cloud-opacity, 0.34);
+  will-change: transform;
+  animation: mapCloudBob var(--bob-duration, 9s) ease-in-out infinite alternate;
+}
+
+.cloud-svg.is-flipped {
+  animation-name: mapCloudBobFlipped;
+}
+
+/* 6 tầng độ cao, kích thước, độ mờ và tốc độ khác nhau */
+.cloud-1 {
+  top: 2%;
+  --cloud-width: 44%;
+  --start-x: -48%;
+  --cloud-opacity: 0.42;
+  --drift-duration: 58s;
+  --drift-delay: -14s;
+  --bob-duration: 8.5s;
+}
+
+.cloud-2 {
+  top: 16%;
+  --cloud-width: 52%;
+  --start-x: -56%;
+  --cloud-opacity: 0.3;
+  --drift-duration: 72s;
+  --drift-delay: -46s;
+  --bob-duration: 10.5s;
+}
+
+.cloud-3 {
+  top: 34%;
+  --cloud-width: 38%;
+  --start-x: -42%;
+  --cloud-opacity: 0.36;
+  --drift-duration: 46s;
+  --drift-delay: -22s;
+  --bob-duration: 7.5s;
+}
+
+.cloud-4 {
+  top: 52%;
+  --cloud-width: 48%;
+  --start-x: -52%;
+  --cloud-opacity: 0.28;
+  --drift-duration: 64s;
+  --drift-delay: -5s;
+  --bob-duration: 9.8s;
+}
+
+.cloud-5 {
+  top: 68%;
+  --cloud-width: 40%;
+  --start-x: -44%;
+  --cloud-opacity: 0.34;
+  --drift-duration: 52s;
+  --drift-delay: -31s;
+  --bob-duration: 8.2s;
+}
+
+.cloud-6 {
+  top: 82%;
+  --cloud-width: 46%;
+  --start-x: -50%;
+  --cloud-opacity: 0.3;
+  --drift-duration: 68s;
+  --drift-delay: -53s;
+  --bob-duration: 11s;
+}
+
+@keyframes mapCloudDrift {
+  from {
+    transform: translate3d(var(--start-x), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--end-x), 0, 0);
+  }
+}
+
+@keyframes mapCloudBob {
+  from {
+    transform: translate3d(0, -6px, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, 7px, 0) scale(1.03);
+  }
+}
+
+@keyframes mapCloudBobFlipped {
+  from {
+    transform: translate3d(0, -5px, 0) scaleX(-1) scale(1);
+  }
+  to {
+    transform: translate3d(0, 7px, 0) scaleX(-1) scale(1.03);
+  }
+}
+
+/* --- Các luồng gió mảnh uốn lượn --- */
+.wind-gust {
+  position: absolute;
+  will-change: transform, opacity;
+  animation: mapWindShift var(--wind-duration, 11s) ease-in-out infinite;
+  animation-delay: var(--wind-delay, 0s);
+}
+
+.wind-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wind-path {
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-dasharray: 28 100;
+  stroke-dashoffset: 28;
+  animation: mapWindDraw var(--wind-duration, 11s) cubic-bezier(0.35, 0.08, 0.35, 1) infinite;
+  animation-delay: var(--wind-delay, 0s);
+}
+
+.wind-path.is-secondary {
+  stroke-width: 1.35;
+  opacity: 0.65;
+  animation-delay: calc(var(--wind-delay, 0s) + 0.45s);
+}
+
+.wind-1 {
+  top: 11%;
+  left: 4%;
+  width: 48%;
+  --wind-duration: 11s;
+  --wind-delay: -2s;
+}
+
+.wind-2 {
+  top: 29%;
+  left: 24%;
+  width: 52%;
+  --wind-duration: 13.5s;
+  --wind-delay: -8.5s;
+}
+
+.wind-3 {
+  top: 47%;
+  left: 2%;
+  width: 44%;
+  --wind-duration: 10s;
+  --wind-delay: -5.5s;
+}
+
+.wind-4 {
+  top: 63%;
+  left: 32%;
+  width: 54%;
+  --wind-duration: 14.5s;
+  --wind-delay: -11s;
+}
+
+.wind-5 {
+  top: 79%;
+  left: 12%;
+  width: 46%;
+  --wind-duration: 12s;
+  --wind-delay: -3.8s;
+}
+
+@keyframes mapWindDraw {
+  0% {
+    stroke-dashoffset: 28;
+  }
+  78%, 100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes mapWindShift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-6%, 2px, 0);
+  }
+  16% {
+    opacity: 0.72;
+  }
+  62% {
+    opacity: 0.62;
+  }
+  82%, 100% {
+    opacity: 0;
+    transform: translate3d(10%, -4px, 0);
+  }
+}
+
+/* --- Hạt sương sáng bay lơ lửng theo gió --- */
+.wind-mote {
+  position: absolute;
+  left: 0;
+  width: var(--mote-size, 5px);
+  height: var(--mote-size, 5px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(232, 245, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  will-change: transform, opacity;
+  animation: mapMoteDrift var(--mote-duration, 18s) linear infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+.mote-1 {
+  top: 18%;
+  --mote-size: 5px;
+  --mote-duration: 16s;
+  --mote-delay: -3s;
+}
+
+.mote-2 {
+  top: 38%;
+  --mote-size: 6px;
+  --mote-duration: 21s;
+  --mote-delay: -11s;
+}
+
+.mote-3 {
+  top: 56%;
+  --mote-size: 4px;
+  --mote-duration: 14.5s;
+  --mote-delay: -7s;
+}
+
+.mote-4 {
+  top: 71%;
+  --mote-size: 6px;
+  --mote-duration: 23s;
+  --mote-delay: -16s;
+}
+
+.mote-5 {
+  top: 26%;
+  --mote-size: 4px;
+  --mote-duration: 19s;
+  --mote-delay: -14s;
+}
+
+.mote-6 {
+  top: 84%;
+  --mote-size: 5px;
+  --mote-duration: 17.5s;
+  --mote-delay: -5s;
+}
+
+@keyframes mapMoteDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-20px, 6px, 0);
+  }
+  12% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(520px, -10px, 0);
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(1080px, 4px, 0);
+  }
+}
+
+/* Chế độ giảm chuyển động: giữ sương mây tĩnh nhẹ, ẩn luồng gió chạy */
+@media (prefers-reduced-motion: reduce) {
+  .cloud-track,
+  .cloud-svg,
+  .wind-gust,
+  .wind-path,
+  .wind-mote {
+    animation: none !important;
+  }
+
+  .cloud-track {
+    opacity: 0.22;
+  }
+
+  .cloud-1 { transform: translate3d(8%, 0, 0); }
+  .cloud-2 { transform: translate3d(44%, 0, 0); }
+  .cloud-3 { transform: translate3d(22%, 0, 0); }
+  .cloud-4 { transform: translate3d(56%, 0, 0); }
+  .cloud-5 { transform: translate3d(12%, 0, 0); }
+  .cloud-6 { transform: translate3d(62%, 0, 0); }
+
+  .wind-gust,
+  .wind-mote {
+    display: none;
+  }
+}
