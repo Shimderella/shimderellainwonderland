@@ -38,7 +38,7 @@ export const BUILDINGS = {
     paragraphs: [
       // Đối chiếu và thay bằng đúng lời thoại trong file map.js gốc nếu khác
       { text: "A very... far away place..." },
-      { text: "luckyly!! the GUILD will come here soon!! But they need some investment... You know, right?", className: "card-note" },
+      { text: "luckily!! the GUILD will come here soon!! But they need some investment... You know, right?", className: "card-note" },
     ],
     actions: [],
   },
@@ -48,7 +48,7 @@ export const BUILDINGS = {
     paragraphs: [
       // Đối chiếu và thay bằng đúng lời thoại trong file map.js gốc nếu khác
       { text: "A very... far away place..." },
-      { text: "luckyly!! the GUILD will come here soon!! But they need some investment... You know, right?", className: "card-note" },
+      { text: "luckily!! the GUILD will come here soon!! But they need some investment... You know, right?", className: "card-note" },
     ],
     actions: [],
   },
@@ -58,7 +58,7 @@ export const BUILDINGS = {
     paragraphs: [
       // Đối chiếu và thay bằng đúng lời thoại trong file map.js gốc nếu khác
       { text: "A very... far away place..." },
-      { text: "luckyly!! the GUILD will come here soon!! But they need some investment... You know, right?", className: "card-note" },
+      { text: "luckily!! the GUILD will come here soon!! But they need some investment... You know, right?", className: "card-note" },
     ],
     actions: [],
   },

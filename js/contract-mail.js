@@ -1,7 +1,7 @@
 // Xử lý gửi Văn chỉ Hoàng gia nền qua FormSubmit AJAX & tạo link mailto: dự phòng
 import { CONTACT_EMAIL, FORMSUBMIT_AJAX_URL, MAIL_DEFAULTS } from "./config.js";
 
-const REQUEST_TIMEOUT_MS = 15000;
+const REQUEST_TIMEOUT_MS = 40000;
 
 function normalizeText(value) {
   return String(value ?? "").trim();
@@ -73,18 +73,21 @@ export async function sendContractMail({
     return { ok: true, skipped: true, mailtoHref };
   }
 
-  const payload = {
-    _subject: MAIL_DEFAULTS.subject,
-    _template: MAIL_DEFAULTS.template,
-    _captcha: MAIL_DEFAULTS.captcha,
-    _replyto: cleanData.email,
-    _honey: "",
-    "Landlord Email": cleanData.email,
-    "Wishes": cleanData.wishes,
-    "How would you like it to be done?": cleanData.how || "(Not specified)",
-    "Signed by": cleanData.signature || "(Unsigned)",
-    "Date": cleanData.dateText,
-  };
+  // Dùng FormData để trình duyệt gửi trực tiếp, tránh vòng CORS preflight (OPTIONS)
+  const formData = new FormData();
+  formData.append("_subject", MAIL_DEFAULTS.subject);
+  formData.append("_template", MAIL_DEFAULTS.template);
+  formData.append("_captcha", MAIL_DEFAULTS.captcha);
+  formData.append("_replyto", cleanData.email);
+  formData.append("_honey", "");
+  formData.append("Landlord Email", cleanData.email);
+  formData.append("Wishes", cleanData.wishes);
+  formData.append(
+    "How would you like it to be done?",
+    cleanData.how || "(Not specified)"
+  );
+  formData.append("Signed by", cleanData.signature || "(Unsigned)");
+  formData.append("Date", cleanData.dateText);
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -93,10 +96,9 @@ export async function sendContractMail({
     const response = await fetch(FORMSUBMIT_AJAX_URL, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify(payload),
+      body: formData,
       signal: controller.signal,
     });
 
@@ -119,6 +121,11 @@ export async function sendContractMail({
       };
     }
 
+    console.warn("[contract-mail] FormSubmit rejected:", {
+      status: response.status,
+      data,
+    });
+
     return {
       ok: false,
       reason: response.ok ? "rejected" : "http",
@@ -127,6 +134,12 @@ export async function sendContractMail({
     };
   } catch (error) {
     const isTimeout = error?.name === "AbortError";
+    console.warn("[contract-mail] Request failed:", {
+      url: FORMSUBMIT_AJAX_URL,
+      reason: isTimeout ? "timeout" : "network",
+      error,
+    });
+
     return {
       ok: false,
       reason: isTimeout ? "timeout" : "network",
