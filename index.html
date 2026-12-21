@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shimderella in Wonderland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Charmonman:wght@400;700&family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <!-- Kho SVG filter & gradient -->
+  <div id="slot-svg-defs" data-partial="partials/svg-defs.html"></div>
+
+  <!-- Hiệu ứng ánh sáng nền -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Các phần giao diện con sẽ được js/loader.js nạp và thay thế trực tiếp vào DOM -->
+  <div id="slot-profile" data-partial="partials/profile.html"></div>
+  <div id="slot-map" data-partial="partials/map.html"></div>
+  <div id="slot-contract" data-partial="partials/contract.html"></div>
+  <div id="slot-envelope" data-partial="partials/envelope.html"></div>
+  <div id="slot-modal" data-partial="partials/modal.html"></div>
+  <div id="slot-rabbit-transition" data-partial="partials/rabbit-transition.html"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

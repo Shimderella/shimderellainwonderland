@@ -1,0 +1,119 @@
+<!-- ===== CHUYỂN CẢNH THỎ TRẮNG (LÚ ĐẦU -> CHẠY PHÓNG TO KÍN MÀN HÌNH) & ĐÁM MÂY PHÍA SAU ===== -->
+<div class="rabbit-cloud-transition" id="rabbitCloudTransition" aria-hidden="true">
+  <svg class="transition-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="cloudGradMain" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="62%" stop-color="#f3f6ff" />
+        <stop offset="100%" stop-color="#d2def8" />
+      </linearGradient>
+
+      <path id="shapeCloudWide" d="M46,144 C22,144 10,128 16,110 C12,90 28,74 50,76 C56,48 84,32 114,40 C132,16 168,12 192,32 C214,14 252,20 266,46 C292,42 316,58 314,82 C336,80 350,96 344,116 C348,134 332,148 310,146 C292,158 260,156 244,146 C218,160 176,160 150,148 C124,158 88,156 68,144 C60,148 52,146 46,144 Z" />
+      <clipPath id="clipCloudWide">
+        <use href="#shapeCloudWide" />
+      </clipPath>
+
+      <path id="shapeCloudFluffy" d="M54,156 C28,156 12,136 18,112 C14,88 34,68 58,72 C62,40 94,18 128,28 C148,8 190,10 208,36 C234,34 256,54 252,82 C270,92 272,120 256,138 C254,156 232,166 208,160 C188,176 148,178 124,162 C102,174 70,170 54,156 Z" />
+      <clipPath id="clipCloudFluffy">
+        <use href="#shapeCloudFluffy" />
+      </clipPath>
+
+      <symbol id="cloud-wide" viewBox="0 0 360 170">
+        <use href="#shapeCloudWide" fill="url(#cloudGradMain)" />
+        <g clip-path="url(#clipCloudWide)">
+          <path d="M8,120 C36,112 58,128 84,122 C110,132 138,118 166,128 C196,118 228,132 256,122 C286,134 318,116 352,126 L352,170 L8,170 Z" fill="#b4c6ee" opacity="0.72" />
+          <path d="M12,134 C46,130 74,142 108,136 C144,146 182,132 220,142 C258,134 294,146 348,134 L348,170 L12,170 Z" fill="#98b0e3" opacity="0.55" />
+          <path d="M62,74 C66,54 88,42 108,48" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.95" />
+          <path d="M138,34 C154,22 176,22 190,34" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.95" />
+          <path d="M214,34 C232,24 252,32 260,48" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />
+        </g>
+        <use href="#shapeCloudWide" fill="none" stroke="#8aa2d8" stroke-width="2.6" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="cloud-fluffy" viewBox="0 0 280 185">
+        <use href="#shapeCloudFluffy" fill="url(#cloudGradMain)" />
+        <g clip-path="url(#clipCloudFluffy)">
+          <path d="M10,126 C38,116 62,134 94,126 C126,138 164,120 198,134 C228,124 254,132 276,124 L276,185 L10,185 Z" fill="#b4c6ee" opacity="0.72" />
+          <path d="M16,144 C52,138 86,154 128,144 C172,158 214,140 272,146 L272,185 L16,185 Z" fill="#98b0e3" opacity="0.55" />
+          <path d="M72,66 C78,42 100,28 122,34" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.95" />
+          <path d="M150,26 C172,16 196,24 204,40" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.95" />
+        </g>
+        <use href="#shapeCloudFluffy" fill="none" stroke="#8aa2d8" stroke-width="2.6" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="cloud-sky-backdrop"></div>
+
+  <div class="clouds-stage">
+    <svg class="cloud-piece cl-1" viewBox="0 0 360 170"><use href="#cloud-wide" width="360" height="170" /></svg>
+    <svg class="cloud-piece cl-2" viewBox="0 0 280 185"><use href="#cloud-fluffy" width="280" height="185" /></svg>
+    <svg class="cloud-piece cl-3" viewBox="0 0 360 170"><use href="#cloud-wide" width="360" height="170" /></svg>
+    <svg class="cloud-piece cl-4" viewBox="0 0 360 170"><use href="#cloud-wide" width="360" height="170" /></svg>
+
+    <svg class="cloud-piece cr-1" viewBox="0 0 360 170"><use href="#cloud-wide" width="360" height="170" /></svg>
+    <svg class="cloud-piece cr-2" viewBox="0 0 280 185"><use href="#cloud-fluffy" width="280" height="185" /></svg>
+    <svg class="cloud-piece cr-3" viewBox="0 0 360 170"><use href="#cloud-wide" width="360" height="170" /></svg>
+    <svg class="cloud-piece cr-4" viewBox="0 0 360 170"><use href="#cloud-wide" width="360" height="170" /></svg>
+
+    <svg class="cloud-piece cc-top" viewBox="0 0 280 185"><use href="#cloud-fluffy" width="280" height="185" /></svg>
+    <svg class="cloud-piece cc-bot" viewBox="0 0 360 170"><use href="#cloud-wide" width="360" height="170" /></svg>
+    <svg class="cloud-piece cc-mid-l" viewBox="0 0 280 185"><use href="#cloud-fluffy" width="280" height="185" /></svg>
+    <svg class="cloud-piece cc-mid-r" viewBox="0 0 280 185"><use href="#cloud-fluffy" width="280" height="185" /></svg>
+  </div>
+
+  <div class="rabbit-actor">
+    <svg class="rabbit-svg" viewBox="0 0 260 260" aria-hidden="true">
+      <g class="rabbit-ear-back">
+        <path d="M134,82 C122,52 104,22 114,12 C126,6 146,32 150,76 Z" fill="#f3f6fd" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M135,76 C126,52 114,30 119,23 C126,18 139,38 143,72 Z" fill="#f5b4ca" />
+      </g>
+
+      <path d="M98,178 C118,176 132,192 124,208 L148,212 C156,214 156,224 146,225 L106,225 C94,224 88,214 92,202 Z" fill="#dfe6f7" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+
+      <path d="M58,162 C42,150 24,158 26,174 C18,184 26,200 42,196 C54,206 72,196 70,180 Z" fill="#ffffff" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+
+      <path d="M60,174 C50,142 74,116 114,118 C142,120 162,138 158,166 C154,192 126,208 94,206 C72,204 62,190 60,174 Z" fill="#ffffff" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M64,174 C72,196 106,206 136,194 C150,188 156,176 156,166 C152,192 124,206 94,205 C72,204 62,190 64,174 Z" fill="#e1e8f8" />
+
+      <path d="M120,136 C138,136 154,144 158,160 C160,176 150,192 134,196 C122,190 116,162 120,136 Z" fill="#3a4c82" stroke="#2c385f" stroke-width="2.6" stroke-linejoin="round" />
+      <circle cx="151" cy="158" r="2.6" fill="#f7cb5e" />
+      <circle cx="150" cy="171" r="2.6" fill="#f7cb5e" />
+
+      <path d="M76,204 L122,206 C134,206 136,218 124,221 L78,221 C68,220 68,208 76,204 Z" fill="#ffffff" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M64,174 C70,158 96,158 108,174 C118,188 108,212 90,214 C72,216 58,194 64,174 Z" fill="#ffffff" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+
+      <path d="M148,146 C170,150 186,158 188,168 C190,176 180,182 170,178 C158,174 146,166 142,158 Z" fill="#ffffff" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+      <line x1="178" y1="175" x2="178" y2="181" stroke="#d4a02e" stroke-width="2.2" />
+      <circle cx="178" cy="191" r="10.5" fill="#f7cb5e" stroke="#6c5115" stroke-width="2" />
+      <circle cx="178" cy="191" r="7.5" fill="#ffffff" />
+      <line x1="178" y1="191" x2="178" y2="186" stroke="#3a3347" stroke-width="1.6" stroke-linecap="round" />
+      <line x1="178" y1="191" x2="182" y2="193" stroke="#3a3347" stroke-width="1.6" stroke-linecap="round" />
+
+      <path d="M158,138 L145,131 L145,145 Z" fill="#e05c7a" stroke="#4a5172" stroke-width="2" stroke-linejoin="round" />
+      <path d="M158,138 L171,131 L171,145 Z" fill="#e05c7a" stroke="#4a5172" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="158" cy="138" r="4.2" fill="#f7cb5e" stroke="#4a5172" stroke-width="1.8" />
+
+      <g class="rabbit-ear-front">
+        <path d="M122,88 C102,60 72,34 80,22 C92,10 124,36 138,78 Z" fill="#ffffff" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M121,82 C104,60 84,38 89,30 C97,23 120,44 132,74 Z" fill="#f7b4c9" />
+      </g>
+
+      <path d="M118,120 C110,92 132,70 162,74 C186,78 206,96 206,116 C206,136 184,148 158,146 C138,144 122,136 118,120 Z" fill="#ffffff" stroke="#4a5172" stroke-width="3.2" stroke-linejoin="round" />
+
+      <ellipse cx="160" cy="121" rx="10.5" ry="5.5" fill="#fbc2d2" opacity="0.78" />
+
+      <g class="rabbit-eye">
+        <ellipse cx="171" cy="103" rx="7.6" ry="10" fill="#2e2340" />
+        <circle cx="173.5" cy="99" r="3" fill="#ffffff" />
+        <circle cx="169" cy="106.5" r="1.4" fill="#ffffff" />
+      </g>
+
+      <path d="M198,110 C203,108 207,112 204,116 C201,119 196,116 198,110 Z" fill="#ee84a6" stroke="#4a5172" stroke-width="1.6" />
+      <path d="M197,119 Q198,126 190,126" fill="none" stroke="#4a5172" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M192,118 Q210,114 224,117" fill="none" stroke="#4a5172" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M191,123 Q210,123 226,127" fill="none" stroke="#4a5172" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M189,128 Q206,131 220,137" fill="none" stroke="#4a5172" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  </div>
+</div>

@@ -1,0 +1,162 @@
+/* ===== MÀN HÌNH 3B: BẢNG POPUP HIỂN THỊ THÔNG TIN (LIBRARY & VÙNG ????) ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(19, 37, 54, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 253, 247, 0.96);
+  border: 2px solid var(--card-border);
+  border-radius: 22px;
+  padding: 36px 28px 30px;
+  text-align: center;
+  box-shadow:
+    0 22px 54px rgba(10, 22, 34, 0.42),
+    inset 0 0 0 5px rgba(255, 253, 247, 0.92),
+    inset 0 0 0 6px rgba(31, 78, 121, 0.2);
+  animation: modalPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.8px solid var(--card-border);
+  background: #fffaf0;
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(31, 78, 121, 0.16);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+  transform: scale(1.08);
+  background: #8f221e;
+  color: #fffaf0;
+}
+
+.modal-icon {
+  min-width: 68px;
+  width: fit-content;
+  height: 68px;
+  padding: 0 18px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6e7cb 0%, #e4f0f6 100%);
+  border: 2px solid var(--card-border);
+  color: var(--primary);
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(31, 78, 121, 0.14);
+}
+
+.modal-icon svg {
+  display: block;
+}
+
+.modal-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+
+.modal-body {
+  font-family: "Quicksand", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.modal-body p + p {
+  margin-top: 8px;
+}
+
+.card-note {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.modal-actions:not(:empty) {
+  margin-top: 22px;
+}
+
+.modal-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 12px;
+  border: 2px solid var(--card-border);
+  background: linear-gradient(135deg, #1f4e79 0%, #2b6cb0 55%, #1f4e79 100%);
+  color: #fffaf0;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  box-shadow:
+    0 8px 20px rgba(31, 78, 121, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.modal-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 26px rgba(31, 78, 121, 0.32),
+    0 0 14px rgba(212, 163, 89, 0.45);
+  filter: brightness(1.06);
+}
+
+.modal-action-btn:active {
+  transform: translateY(0);
+}

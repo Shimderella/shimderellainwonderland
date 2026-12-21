@@ -1,0 +1,148 @@
+<!-- ===== MÀN HÌNH 3A: VĂN CHỈ HOÀNG GIA (IMPERIAL CITADEL) ===== -->
+<div class="contract-backdrop hidden" id="contractModal" role="dialog" aria-modal="true" aria-labelledby="contractTitle">
+  <div class="parchment-shell" id="parchmentShell">
+    <button type="button" class="parchment-close" id="closeContractBtn" aria-label="Đóng văn chỉ">✕</button>
+
+    <article class="royal-parchment" id="royalParchment">
+      <div class="parchment-grain" aria-hidden="true"></div>
+      <div class="parchment-creases" aria-hidden="true"></div>
+      <div class="parchment-bleed" aria-hidden="true">
+        <span>ROYAL ARCHIVES • IMPERIAL CITADEL</span>
+        <span>LANDLORD CHARTER • WONDERLAND</span>
+      </div>
+
+      <div class="parchment-frame" aria-hidden="true">
+        <span class="corner-ornament tl">❧</span>
+        <span class="corner-ornament tr">❧</span>
+        <span class="corner-ornament bl">❧</span>
+        <span class="corner-ornament br">❧</span>
+      </div>
+
+      <form class="decree-form" id="contractForm" novalidate>
+        <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" />
+
+        <header class="decree-header">
+          <p class="decree-extract">WONDERLAND IMPERIAL CITADEL</p>
+          <div class="decree-crown" aria-hidden="true">♛</div>
+          <h2 class="decree-title" id="contractTitle">CONTRACT TO BE A LANDLORD</h2>
+          <p class="decree-subtitle">He who rule Wonderland</p>
+          <div class="decree-rule" aria-hidden="true">
+            <span></span><b>♠</b><span></span>
+          </div>
+        </header>
+
+        <section class="decree-meta">
+          <p><strong>To:</strong> Shimderella</p>
+          <p><strong>Dispatch Address:</strong> <span class="decree-email-addr">shimderella@shimderella.moe</span></p>
+        </section>
+
+        <div class="decree-preamble-group">
+          <p class="decree-preamble">
+            By entering into this covenant, Wonderland doth solemnly pledge to fulfill the wishes of the Landlord with utmost precision, mastery, and perfection. In return, My Lord must abide by the sacred decrees of Wonderland:
+          </p>
+          <p class="decree-preamble">
+            To remit the agreed-upon patronage for Wonderland’s endeavors upon the realization of said desires; the precise sum of which shall be deliberated anon.
+          </p>
+        </div>
+
+        <div class="decree-fields">
+          <label class="decree-field">
+            <span class="field-caption">I. Landlord Email</span>
+            <input
+              type="email"
+              id="senderEmail"
+              name="email"
+              class="paper-input"
+              placeholder="your.email@domain.com"
+              required
+              spellcheck="false"
+              autocomplete="email"
+            />
+          </label>
+
+          <label class="decree-field decree-field-body">
+            <span class="field-caption">II. Wishs:</span>
+            <textarea
+              id="senderWishes"
+              name="wishes"
+              class="paper-textarea paper-textarea-short"
+              rows="2"
+              placeholder="Write your wishes directly upon this parchment..."
+              required
+              spellcheck="false"
+            ></textarea>
+          </label>
+
+          <label class="decree-field decree-field-body">
+            <span class="field-caption">III. How would you like it to be done?</span>
+            <textarea
+              id="senderHow"
+              name="how"
+              class="paper-textarea"
+              rows="2"
+              placeholder="Describe how you would like it to be done..."
+              spellcheck="false"
+            ></textarea>
+          </label>
+        </div>
+
+        <footer class="decree-footer">
+          <div class="seal-zone">
+            <div class="seal-slot">
+              <div class="seal-placeholder" id="sealPlaceholder" aria-hidden="true">
+                <span>ROYAL<br />SEAL</span>
+                <small>Stamped on send</small>
+              </div>
+
+              <div class="royal-seal" id="royalSeal" aria-label="Dấu mộc đỏ Imperial Citadel">
+                <svg class="seal-ring" viewBox="0 0 180 180" aria-hidden="true">
+                  <defs>
+                    <path id="sealTopArc" d="M 28,90 A 62,62 0 1,1 152,90" />
+                    <path id="sealBotArc" d="M 21,90 A 69,69 0 0,0 159,90" />
+                  </defs>
+                  <circle cx="90" cy="90" r="82" fill="none" stroke="#a62420" stroke-width="3.2" />
+                  <circle cx="90" cy="90" r="76" fill="none" stroke="#a62420" stroke-width="1.4" />
+                  <circle cx="90" cy="90" r="53" fill="none" stroke="#a62420" stroke-width="1.6" stroke-dasharray="3 2" />
+                  <text fill="#a62420" font-family="EB Garamond, serif" font-size="8.2" font-weight="700" letter-spacing="0.9">
+                    <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">• SHIMDERELLA IN WONDERLAND •</textPath>
+                  </text>
+                  <text fill="#a62420" font-family="EB Garamond, serif" font-size="8.8" font-weight="700" letter-spacing="1.5">
+                    <textPath href="#sealBotArc" startOffset="50%" text-anchor="middle">• IMPERIAL CITADEL •</textPath>
+                  </text>
+                </svg>
+
+                <img src="images/logo.png" alt="Logo Seal" class="seal-logo-red" draggable="false" />
+              </div>
+            </div>
+
+            <div class="copy-stamp" id="statusStamp" aria-hidden="true">OFFICIAL<br />SEAL</div>
+          </div>
+
+          <div class="signature-zone">
+            <p class="sig-date" id="decreeDate">Wonderland, December 22, 2026</p>
+            <p class="sig-role">Signed by our Great Landlord</p>
+            <input
+              type="text"
+              id="liveSignature"
+              name="signature"
+              class="sig-handwriting-input"
+              placeholder="Your Signature"
+              aria-label="Chữ ký"
+              spellcheck="false"
+              autocomplete="name"
+            />
+          </div>
+        </footer>
+
+        <div class="decree-status hidden" id="decreeStatus" role="status" aria-live="polite"></div>
+
+        <div class="decree-actions">
+          <button type="submit" class="decree-send-btn" id="sendContractBtn">
+            <span class="wax-dot" aria-hidden="true"></span>
+            SEND
+          </button>
+        </div>
+      </form>
+    </article>
+  </div>
+</div>

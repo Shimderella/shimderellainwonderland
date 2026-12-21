@@ -1,0 +1,561 @@
+/* ===== TỐI ƯU LAPTOP / DESKTOP MÀN HÌNH THẤP ===== */
+@media (min-width: 769px) and (max-height: 760px) {
+  .contract-backdrop {
+    padding: 8px 14px;
+  }
+
+  .royal-parchment {
+    padding: 14px 32px 12px;
+  }
+
+  .decree-header {
+    margin-bottom: 5px;
+  }
+
+  .decree-crown {
+    font-size: 1.05rem;
+  }
+
+  .decree-title {
+    font-size: 1.28rem;
+  }
+
+  .decree-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+  }
+
+  .decree-meta {
+    padding: 4px 10px;
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+  }
+
+  .decree-preamble-group {
+    gap: 2px;
+    margin-bottom: 5px;
+  }
+
+  .decree-preamble {
+    font-size: 0.86rem;
+    line-height: 1.32;
+  }
+
+  .decree-fields {
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  .paper-textarea {
+    min-height: 48px;
+  }
+
+  .seal-slot {
+    width: 80px;
+    height: 80px;
+  }
+
+  .decree-footer {
+    margin-bottom: 6px;
+  }
+
+  .decree-send-btn {
+    padding: 6px 24px;
+    font-size: 0.84rem;
+  }
+}
+
+/* ===== GIAO DIỆN ĐIỆN THOẠI (<= 768px) ===== */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  /* --- 1. Profile: tự co cỡ chữ, không rớt dòng LANDlord~ / WonderLand --- */
+  .profile-container {
+    padding: 30px 14px 24px;
+  }
+
+  .logo-wrapper {
+    width: 152px;
+    height: 152px;
+    margin-bottom: 18px;
+  }
+
+  .tagline {
+    white-space: nowrap;
+    font-size: clamp(0.8rem, 4vw, 0.98rem);
+  }
+
+  .bio {
+    max-width: 100%;
+    padding: 0 2px;
+    margin-bottom: 24px;
+  }
+
+  /* Giữ ngắt dòng thủ công bằng <br />, chặn trình duyệt tự bẻ dòng */
+  .bio p {
+    white-space: nowrap;
+    font-size: clamp(0.58rem, 3.15vw, 0.88rem);
+    line-height: 1.75;
+    letter-spacing: -0.1px;
+  }
+
+  .section-label {
+    white-space: nowrap;
+    font-size: clamp(0.62rem, 2.85vw, 0.78rem);
+    letter-spacing: 1.3px;
+  }
+
+  .wonderland-btn {
+    padding: 15px 22px;
+    font-size: 1.18rem;
+  }
+
+  .profile-footer {
+    margin-top: 22px;
+    padding-top: 14px;
+  }
+
+  /* --- 2. Bản đồ: chiếm trọn màn hình, kéo 1 ngón & zoom 2 ngón --- */
+  .map-view {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .map-hud {
+    justify-content: space-between;
+    height: 54px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .back-btn {
+    padding: 5px 10px;
+    font-size: clamp(0.64rem, 2.6vw, 0.76rem);
+  }
+
+  .map-title-badge {
+    position: static;
+    transform: none;
+    font-size: clamp(0.62rem, 2.8vw, 0.86rem);
+    letter-spacing: 0.8px;
+  }
+
+  .map-viewport {
+    overflow: hidden !important;
+    justify-content: center !important;
+    align-items: center !important;
+    touch-action: none; /* Để js/map-touch.js xử lý pan & pinch-zoom mượt mà */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .map-canvas {
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  .map-base {
+    height: calc(100vh - 54px) !important;
+    height: calc(100dvh - 54px) !important;
+    min-height: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  /* --- 3. Văn chỉ hoàng gia: vừa khít 1 màn hình điện thoại --- */
+  .contract-backdrop {
+    height: 100vh;
+    height: 100dvh;
+    padding: 8px 6px;
+    align-items: flex-start; /* Kèm margin: auto để không cắt đỉnh khi mở bàn phím */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .parchment-shell {
+    width: 100%;
+    max-width: 460px;
+    margin: auto;
+  }
+
+  .parchment-close {
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+    border-width: 1.5px;
+  }
+
+  .royal-parchment {
+    padding: 15px 14px 13px;
+    border-radius: 6px;
+  }
+
+  .parchment-frame {
+    inset: 5px;
+    border-width: 1.5px;
+  }
+
+  .corner-ornament {
+    font-size: 0.95rem;
+  }
+
+  .parchment-bleed {
+    font-size: 1.12rem;
+    letter-spacing: 3px;
+  }
+
+  .decree-header {
+    margin-bottom: 6px;
+  }
+
+  .decree-extract {
+    font-size: clamp(0.46rem, 2.2vw, 0.58rem);
+    letter-spacing: 1px;
+    padding: 0 28px; /* Tránh chạm nút ✕ */
+    margin-bottom: 2px;
+    white-space: nowrap;
+  }
+
+  .decree-crown {
+    font-size: 0.95rem;
+    margin-bottom: 1px;
+  }
+
+  .decree-title {
+    font-size: clamp(0.76rem, 3.65vw, 1.15rem);
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+    margin-bottom: 1px;
+  }
+
+  .decree-subtitle {
+    font-size: 0.82rem;
+    margin-bottom: 3px;
+  }
+
+  .decree-rule {
+    max-width: 200px;
+    gap: 8px;
+  }
+
+  .decree-rule b {
+    font-size: 0.75rem;
+  }
+
+  .decree-meta {
+    flex-direction: column;
+    gap: 1px;
+    padding: 4px 8px;
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  .decree-preamble-group {
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+
+  .decree-preamble {
+    font-size: clamp(0.68rem, 2.95vw, 0.79rem);
+    line-height: 1.32;
+    text-indent: 12px;
+  }
+
+  .decree-fields {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .decree-field {
+    gap: 1px;
+  }
+
+  .field-caption {
+    font-size: 0.78rem;
+    line-height: 1.18;
+  }
+
+  /* Nếu Safari trên iPhone tự zoom khi chạm vào ô nhập, đổi 0.92rem thành 16px */
+  .paper-input,
+  .paper-textarea {
+    font-size: 0.92rem;
+  }
+
+  .paper-input {
+    padding: 1px 4px 2px;
+    line-height: 1.3;
+  }
+
+  .paper-textarea,
+  .paper-textarea-short {
+    min-height: 44px; /* 2 dòng mặc định */
+    line-height: 22px;
+    padding: 0 6px 2px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 21px,
+      rgba(92, 66, 30, 0.25) 21px,
+      rgba(92, 66, 30, 0.25) 22px
+    );
+  }
+
+  /* Dấu mộc & chữ ký xếp ngang 2 cột */
+  .decree-footer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    text-align: left;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .seal-zone {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .seal-slot {
+    width: 66px;
+    height: 66px;
+  }
+
+  .seal-placeholder {
+    inset: 4px;
+    font-size: 0.44rem;
+    letter-spacing: 0.6px;
+    line-height: 1.15;
+    gap: 1px;
+    border-width: 1.3px;
+  }
+
+  .seal-placeholder small {
+    font-size: 0.52rem;
+    letter-spacing: 0;
+    line-height: 1.05;
+  }
+
+  .copy-stamp {
+    font-size: 0.4rem;
+    line-height: 1.15;
+    letter-spacing: 0.4px;
+    border-width: 1.5px;
+    padding: 2px 3px;
+    margin-bottom: 8px;
+  }
+
+  .signature-zone {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .sig-date {
+    font-size: clamp(0.64rem, 2.75vw, 0.78rem);
+    white-space: nowrap;
+    margin-bottom: 1px;
+  }
+
+  .sig-role {
+    font-size: clamp(0.4rem, 1.8vw, 0.52rem);
+    letter-spacing: 0.35px;
+    white-space: nowrap;
+    margin-bottom: 2px;
+  }
+
+  .sig-handwriting-input {
+    font-size: 1.15rem;
+    min-height: 28px;
+    line-height: 1.15;
+    padding: 0 4px 2px;
+  }
+
+  .decree-status {
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .decree-actions {
+    width: 100%;
+  }
+
+  .decree-send-btn {
+    width: auto;
+    min-width: 138px;
+    padding: 7px 26px;
+    font-size: 0.8rem;
+    letter-spacing: 1.8px;
+  }
+
+  /* --- 4. Sân khấu phong bì, toast & popup thông tin --- */
+  .fold-stage,
+  .envelope-stage,
+  .modal-backdrop {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .env-close-top {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.84rem;
+  }
+
+  .mail-toast {
+    bottom: 16px;
+    max-width: calc(100vw - 24px);
+    font-size: 0.84rem;
+  }
+
+  .modal-card {
+    padding: 28px 20px 24px;
+  }
+}
+
+/* ===== PHONG BÌ TRÊN ĐIỆN THOẠI NHỎ (<= 430px) ===== */
+@media (max-width: 430px) {
+  .envelope-center-group {
+    transform: scale(0.86);
+  }
+}
+
+/* ===== ĐIỆN THOẠI RẤT HẸP (<= 360px) ===== */
+@media (max-width: 360px) {
+  .profile-container {
+    padding: 26px 12px 20px;
+  }
+
+  .royal-parchment {
+    padding: 13px 10px 12px;
+  }
+
+  .seal-zone {
+    gap: 3px;
+  }
+
+  .seal-slot {
+    width: 56px;
+    height: 56px;
+  }
+
+  .copy-stamp {
+    font-size: 0.36rem;
+    padding: 2px;
+    margin-bottom: 6px;
+  }
+
+  .envelope-center-group {
+    transform: scale(0.76);
+  }
+}
+
+/* ===== ĐIỆN THOẠI MÀN HÌNH CAO (>= 760px) — NỚI THOÁNG VẪN VỪA 1 MÀN ===== */
+@media (max-width: 768px) and (min-height: 760px) {
+  .royal-parchment {
+    padding: 20px 16px 16px;
+  }
+
+  .decree-header {
+    margin-bottom: 9px;
+  }
+
+  .decree-meta {
+    padding: 6px 10px;
+    margin-bottom: 9px;
+    font-size: 0.82rem;
+  }
+
+  .decree-preamble-group {
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+
+  .decree-preamble {
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+
+  .decree-fields {
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .paper-textarea,
+  .paper-textarea-short {
+    min-height: 66px; /* 3 dòng trên máy màn cao */
+  }
+
+  .seal-slot {
+    width: 78px;
+    height: 78px;
+  }
+
+  .copy-stamp {
+    font-size: 0.46rem;
+    padding: 3px 4px;
+    margin-bottom: 10px;
+  }
+
+  .decree-footer {
+    margin-bottom: 12px;
+  }
+
+  .decree-send-btn {
+    padding: 9px 30px;
+    font-size: 0.86rem;
+  }
+}
+
+/* ===== GIẢM CHUYỂN ĐỘNG THEO CÀI ĐẶT HỆ THỐNG ===== */
+@media (prefers-reduced-motion: reduce) {
+  .map-canvas,
+  .fold-stage,
+  .fold-scaler,
+  .fold-packet,
+  .fold-top-flap,
+  .fold-bottom-shadow,
+  .envelope-stage,
+  .env-letter,
+  .env-flap-wrapper,
+  .mail-toast {
+    transition: none !important;
+  }
+
+  .parchment-shell,
+  .modal-card,
+  .royal-parchment.stamp-shake,
+  .royal-seal.is-stamping,
+  .copy-stamp.is-stamping,
+  .royal-envelope.is-wax-shaking,
+  .map-layer.layer-citadel.is-active,
+  .map-layer.layer-library.is-active,
+  .env-wax-seal.is-wax-stamped .wax-impact-ring {
+    animation: none !important;
+  }
+
+  .env-wax-seal.is-wax-stamped {
+    animation: none !important;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .royal-envelope.is-flying-away {
+    animation: none !important;
+    opacity: 0;
+  }
+}

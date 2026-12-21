@@ -1,0 +1,54 @@
+<!-- Kho filter SVG ẩn (không dùng display:none để Firefox/Safari luôn vẽ filter & gradient) -->
+<svg class="transition-defs" aria-hidden="true">
+  <defs>
+    <!-- Filter 1: biến images/logo.png thành dấu mộc mực đỏ khô thấm vào giấy cổ -->
+    <filter id="redInkStamp" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+      <feColorMatrix type="matrix" in="SourceGraphic" result="redInk"
+        values="0     0     0     0    0.62
+                0     0     0     0    0.10
+                0     0     0     0    0.08
+                -0.35 -0.62 -0.13 1.10 0" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="edgeNoise" />
+      <feDisplacementMap in="redInk" in2="edgeNoise" scale="1.05" xChannelSelector="R" yChannelSelector="G" result="roughInk" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.52" numOctaves="2" seed="19" result="speckNoise" />
+      <feColorMatrix type="matrix" in="speckNoise" result="speckMask"
+        values="0   0 0 0 0
+                0   0 0 0 0
+                0   0 0 0 0
+                2.8 0 0 0 -0.35" />
+      <feComposite in="roughInk" in2="speckMask" operator="in" />
+    </filter>
+
+    <!-- Filter 2: biến images/logo.png thành họa tiết dập nổi 3D trên sáp đỏ hoàng gia -->
+    <filter id="waxEmbossLogo" color-interpolation-filters="sRGB" x="-15%" y="-15%" width="130%" height="130%">
+      <feColorMatrix type="matrix" in="SourceGraphic" result="mask"
+        values="0    0    0    0  0
+                0    0    0    0  0
+                0    0    0    0  0
+                0.42 0.42 0.42 0 -0.24" />
+      <feFlood flood-color="#f29584" flood-opacity="0.96" result="highlightColor" />
+      <feComposite in="highlightColor" in2="mask" operator="in" result="raisedIcon" />
+      <feFlood flood-color="#3a0404" flood-opacity="0.92" result="shadowColor" />
+      <feComposite in="shadowColor" in2="mask" operator="in" result="shadowBase" />
+      <feOffset in="shadowBase" dx="1.2" dy="1.5" result="shadowOffset" />
+      <feMerge>
+        <feMergeNode in="shadowOffset" />
+        <feMergeNode in="raisedIcon" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradient sáp đỏ nóng chảy nhiều lớp chiều sâu -->
+    <radialGradient id="waxOuterGrad" cx="34%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#d43f38" />
+      <stop offset="48%" stop-color="#a51d1a" />
+      <stop offset="82%" stop-color="#780e0d" />
+      <stop offset="100%" stop-color="#530706" />
+    </radialGradient>
+
+    <radialGradient id="waxInnerWell" cx="62%" cy="66%" r="65%">
+      <stop offset="0%" stop-color="#a01b19" />
+      <stop offset="55%" stop-color="#770d0c" />
+      <stop offset="100%" stop-color="#490505" />
+    </radialGradient>
+  </defs>
+</svg>

@@ -1,0 +1,80 @@
+<!-- ===== SÂN KHẤU GẤP ĐÔI THẬT (NẰM TRỰC TIẾP TRONG BODY ĐỂ LUÔN CĂN GIỮA MÀN HÌNH) ===== -->
+<div class="fold-stage hidden" id="foldStage" aria-hidden="true"></div>
+
+<!-- ===== SÂN KHẤU PHONG BÌ SÁP ĐỎ (CON TRỰC TIẾP CỦA BODY -> LUÔN GIỮA MÀN HÌNH) ===== -->
+<div class="envelope-stage hidden" id="envelopeStage" aria-live="polite">
+  <button type="button" class="env-close-top" id="envCloseTopBtn" aria-label="Đóng">✕</button>
+
+  <div class="envelope-center-group">
+    <div class="royal-envelope" id="royalEnvelope">
+      <!-- Mặt lưng phong bì -->
+      <div class="env-back" aria-hidden="true"></div>
+
+      <!-- Lớp lót xanh hoàng gia lộ ra bên trong khi nắp mở -->
+      <svg class="env-inner-liner" viewBox="0 0 380 244" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="8,8 372,8 190,140" fill="#183857" />
+        <polygon points="24,12 356,12 190,130" fill="none" stroke="#d4a359" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7" />
+      </svg>
+
+      <!-- Lá thư đã gập đôi trượt thẳng vào bên trong phong bì (z-index: 3) -->
+      <div class="env-letter" id="envLetter" aria-hidden="true">
+        <div class="env-letter-packet">
+          <div class="env-letter-seal-bar"></div>
+          <div class="mini-crown">♛</div>
+          <div class="mini-title">LANDLORD CONTRACT</div>
+          <div class="mini-line w-85"></div>
+          <div class="mini-line w-70"></div>
+          <div class="mini-red-stamp"></div>
+          <div class="mini-sign-line"></div>
+        </div>
+      </div>
+
+      <!-- Nắp tam giác trên: mở hướng lên (z-index: 2) -> gập kín xuống (z-index: 5) -->
+      <div class="env-flap-wrapper" id="envFlap" aria-hidden="true">
+        <svg class="env-flap-shape" viewBox="0 0 380 142" preserveAspectRatio="none">
+          <g class="env-flap-inner">
+            <polygon points="0,0 380,0 190,140" fill="#1e456b" stroke="#132c46" stroke-width="2" />
+            <polygon points="24,8 356,8 190,126" fill="none" stroke="#d4a359" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.82" />
+          </g>
+          <g class="env-flap-outer">
+            <polygon points="0,0 380,0 190,140" fill="#ecdab1" stroke="#9e7b47" stroke-width="2" />
+            <polygon points="20,6 360,6 190,128" fill="none" stroke="#c89748" stroke-width="1.4" opacity="0.85" />
+            <polyline points="0,2 190,140 380,2" fill="none" stroke="rgba(78, 50, 20, 0.25)" stroke-width="4" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Túi phong bì mặt trước (z-index: 4) -->
+      <svg class="env-pocket-front" viewBox="0 0 380 244" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 202,126 0,244" fill="#e5d0a1" stroke="#a6834e" stroke-width="1.6" />
+        <polygon points="380,0 178,126 380,244" fill="#dfca98" stroke="#a6834e" stroke-width="1.6" />
+        <polygon points="0,244 190,114 380,244" fill="#ebd8af" stroke="#9e7b47" stroke-width="1.8" />
+        <polyline points="14,238 190,124 366,238" fill="none" stroke="#c89748" stroke-width="1.2" opacity="0.72" />
+        <text x="190" y="218" text-anchor="middle" fill="#5e401e" font-family="Cinzel, serif" font-size="11.5" font-weight="700" letter-spacing="1.6" opacity="0.85">
+          TO: SHIMDERELLA
+        </text>
+        <text x="190" y="233" text-anchor="middle" fill="#7c1f1c" font-family="EB Garamond, serif" font-size="11" font-style="italic" opacity="0.88">
+          shimderella@shimderella.moe
+        </text>
+      </svg>
+
+      <!-- Con dấu sáp đỏ hoàng gia hình tròn in nổi logo (z-index: 6) -->
+      <div class="env-wax-seal" id="envWaxSeal" aria-label="Niêm phong sáp đỏ hoàng gia">
+        <div class="wax-impact-ring" aria-hidden="true"></div>
+        <svg class="wax-seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60,8 C72,6 81,13 91,18 C101,23 111,33 112,46 C113,56 117,67 111,78 C106,89 98,101 86,107 C76,112 64,116 52,113 C40,111 26,107 18,97 C10,87 6,75 8,62 C9,50 11,38 19,28 C27,18 40,12 52,9 Z" fill="rgba(42, 12, 8, 0.42)" transform="translate(2, 4)" />
+          <path d="M60,8 C72,6 81,13 91,18 C101,23 111,33 112,46 C113,56 117,67 111,78 C106,89 98,101 86,107 C76,112 64,116 52,113 C40,111 26,107 18,97 C10,87 6,75 8,62 C9,50 11,38 19,28 C27,18 40,12 52,9 Z" fill="url(#waxOuterGrad)" stroke="#490606" stroke-width="1.4" />
+          <circle cx="60" cy="60" r="41" fill="none" stroke="rgba(255, 165, 145, 0.34)" stroke-width="2.4" />
+          <circle cx="60" cy="60" r="37.5" fill="url(#waxInnerWell)" stroke="#460505" stroke-width="2" />
+          <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(242, 165, 145, 0.25)" stroke-width="1" stroke-dasharray="3 2" />
+          <path d="M29,40 C34,26 48,18 63,19" fill="none" stroke="rgba(255, 224, 212, 0.48)" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M21,54 C22,49 23,46 25,43" fill="none" stroke="rgba(255, 224, 212, 0.38)" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <img src="images/logo.png" alt="Logo sáp đỏ" class="wax-logo-img" draggable="false" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Thông báo nhỏ góc dưới khi tác vụ gửi nền hoàn tất -->
+<div class="mail-toast hidden" id="mailToast" role="status" aria-live="polite"></div>
