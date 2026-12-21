@@ -165,13 +165,7 @@ function resetContractState({ resetFields = false } = {}) {
 }
 
 function buildToastOptions(result) {
-  if (result?.ok) {
-    return {
-      message: "Văn chỉ đã được gửi tới Shimderella! Cảm ơn Landlord~",
-      type: "success",
-      duration: 6000,
-    };
-  }
+  if (result?.ok) return null;
 
   if (result?.needsActivation) {
     return {
@@ -301,20 +295,25 @@ async function handleSubmit(event) {
   const shouldContinue = await waitStampHold(holdMs, sessionId);
 
   if (!shouldContinue) {
-    // Người dùng đã đóng văn chỉ giữa nhịp đóng dấu; vẫn báo kết quả email nền nếu hoàn tất
+    // Chỉ hiện thông báo nếu gửi thất bại để người dùng gửi dự phòng
     mailPromise.then((result) => {
-      showToastAfter(Promise.resolve(), buildToastOptions(result));
+      const options = buildToastOptions(result);
+      if (options) {
+        showToastAfter(Promise.resolve(), options);
+      }
     });
     return;
   }
 
   const envelopePromise = playEnvelopeSequence(els.parchment);
 
-  // Chờ phong bì bay xong rồi mới bật thông báo kết quả gửi nền
+  // Gửi thành công thì không hiện bảng thông báo; chỉ báo khi gửi lỗi
   mailPromise.then((result) => {
-    showToastAfter(envelopePromise, buildToastOptions(result));
+    const options = buildToastOptions(result);
+    if (options) {
+      showToastAfter(envelopePromise, options);
+    }
   });
-
   await envelopePromise;
 
   // Khi phong bì kết thúc (hoặc bị đóng bằng nút ✕), thu gọn văn chỉ và xóa trắng form cũ
