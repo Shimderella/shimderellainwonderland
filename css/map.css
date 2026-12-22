@@ -297,12 +297,15 @@
   }
 
   .map-title-badge {
-    font-size: clamp(0.76rem, 3.3vw, 0.95rem);
-    letter-spacing: 0.08em;
-    left: auto;
-    right: 12px;
-    transform: none;
-  }
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      font-size: clamp(0.7rem, 3.2vw, 0.95rem);
+      letter-spacing: 0.08em;
+      max-width: calc(100% - 116px);
+      text-align: center;
+      white-space: nowrap;
+    }
 }
 
 /* --- Chế độ giảm chuyển động --- */
