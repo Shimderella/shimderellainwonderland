@@ -1,6 +1,5 @@
-/* ===== ANIMATION LOADING: BAO THƯ 30° -> MỞ -> PROFILE PHÓNG TO 0.5S -> ĐÓNG MỘC LOGO ===== */
+/* ===== ANIMATION LOADING: TRƯỢT TỪ ĐỈNH -> XOAY DỪNG 30° -> TAY CHỈ SÁP -> MỞ -> PROFILE 0.5S -> ĐÓNG MỘC LOGO ===== */
 
-/* Ẩn profile tạm thời (giữ nguyên layout để đo chính xác tọa độ/kích thước) */
 body.intro-active {
   overflow: hidden;
 }
@@ -11,14 +10,12 @@ body.intro-active #profileView {
   pointer-events: none;
 }
 
-/* Giấu Logo trước khoảnh khắc đóng mộc */
 body.intro-logo-pending #profileView .logo-wrapper,
 .intro-profile-clone .logo-wrapper {
   opacity: 0 !important;
   visibility: hidden !important;
 }
 
-/* Lớp phủ trong suốt để giữ nguyên nền hiện tại của trang */
 .intro-loader {
   position: fixed;
   inset: 0;
@@ -36,7 +33,6 @@ body.intro-logo-pending #profileView .logo-wrapper,
   width: min(82vw, 460px);
   aspect-ratio: 3 / 2;
   transform-origin: center center;
-  transform: translate3d(0, 0, 0) rotate(30deg) scale(1);
   filter: drop-shadow(0 28px 42px rgba(21, 46, 72, 0.28));
   will-change: transform, opacity;
   transition:
@@ -44,17 +40,34 @@ body.intro-logo-pending #profileView .logo-wrapper,
     opacity 0.45s ease;
 }
 
-/* Trạng thái chờ load: nghiêng đúng 30° về bên phải */
-.intro-envelope-wrap.is-loading {
+/* Vị trí xuất phát nằm hẳn ngoài đỉnh màn hình, chuẩn bị trượt + xoay */
+.intro-envelope-wrap.is-pre-enter {
+  transition: none !important;
+  transform: translate3d(-4vw, calc(-55vh - 340px), 0) rotate(-250deg) scale(0.9);
+}
+
+/* Đẩy nhẹ từ đỉnh: trượt nhanh rồi giảm tốc dần theo ma sát, dừng đúng trung tâm nghiêng 30° */
+.intro-envelope-wrap.is-entering {
+  transform: translate3d(0, 0, 0) rotate(30deg) scale(1);
+  transition: transform 1.6s cubic-bezier(0.14, 0.92, 0.22, 1);
+}
+
+/* Đứng yên ở trung tâm nghiêng 30° */
+.intro-envelope-wrap.is-settled,
+.intro-envelope-wrap.is-waiting-open {
   transform: translate3d(0, 0, 0) rotate(30deg) scale(1);
 }
 
-/* Xoay thẳng về vuông góc */
+.intro-envelope-wrap.is-waiting-open {
+  cursor: pointer;
+}
+
+/* Xoay thẳng về vuông góc sau khi người dùng ấn mở */
 .intro-envelope-wrap.is-straight {
   transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
 }
 
-/* Dịch nhẹ xuống khi bức thư bay lên để không chạm mép trên màn hình */
+/* Hạ nhẹ xuống để thư bay lên không chạm mép trên màn hình */
 .intro-envelope-wrap.is-lowered {
   transform: translate3d(0, var(--env-shift-y, 15vh), 0) rotate(0deg) scale(1);
   transition:
@@ -62,7 +75,7 @@ body.intro-logo-pending #profileView .logo-wrapper,
     opacity 0.42s ease;
 }
 
-/* Hạ xuống và tan biến khi bức thư phóng to 0.5s */
+/* Trượt xuống và mờ đi khi profile phóng to 0.5s */
 .intro-envelope-wrap.is-dismissing {
   transform: translate3d(0, calc(var(--env-shift-y, 15vh) + 24vh), 0) rotate(0deg) scale(0.9);
   opacity: 0;
@@ -78,7 +91,6 @@ body.intro-logo-pending #profileView .logo-wrapper,
   border-radius: 10px;
 }
 
-/* Mặt sau & lớp lót xanh hoàng gia bên trong bao thư */
 .env-back {
   position: absolute;
   inset: 0;
@@ -89,7 +101,6 @@ body.intro-logo-pending #profileView .logo-wrapper,
   box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.28);
 }
 
-/* Ngăn chứa profile nhỏ: cắt phần dưới đáy bao thư, cho phép bay thoải mái lên trên */
 .env-letter-mask {
   position: absolute;
   inset: 0;
@@ -98,7 +109,6 @@ body.intro-logo-pending #profileView .logo-wrapper,
   clip-path: inset(-160vh -60vw 2px -60vw);
 }
 
-/* Bản sao profile nhỏ bên trong bao thư */
 .intro-mini-letter {
   position: absolute;
   left: 50%;
@@ -120,7 +130,6 @@ body.intro-logo-pending #profileView .logo-wrapper,
   transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Túi trước bao thư: 2 cánh bên và cánh đáy tam giác */
 .env-front {
   position: absolute;
   inset: 0;
@@ -185,12 +194,14 @@ body.intro-logo-pending #profileView .logo-wrapper,
 .env-flap-inner {
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
+/* Mặt ngoài khi đóng: cạnh đáy gắn trên mép bao thư, mũi nhọn chúc xuống */
 .env-flap-outer {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: rotateX(0deg) translateZ(0.5px);
   background: linear-gradient(180deg, #fffaf0 0%, #efe1be 100%);
   filter: drop-shadow(0 4px 6px rgba(31, 78, 121, 0.18));
 }
@@ -203,12 +214,14 @@ body.intro-logo-pending #profileView .logo-wrapper,
   background: linear-gradient(180deg, #fffcf4 0%, #f1e3c0 100%);
 }
 
+/* Mặt trong khi mở: đảo Y của clip-path để khi lật 180° cạnh đáy bám khít mép bao thư, đỉnh nhọn hướng lên trên */
 .env-flap-inner {
-  transform: rotateX(180deg);
-  background: linear-gradient(180deg, #163757 0%, #245787 100%);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  transform: rotateX(180deg) translateZ(0.5px);
+  background: linear-gradient(180deg, #245787 0%, #13314e 100%);
 }
 
-/* Dấu sáp niêm phong ở mũi nắp */
+/* Dấu sáp niêm phong (nút bấm mở thư) */
 .env-seal {
   position: absolute;
   top: 56%;
@@ -216,6 +229,8 @@ body.intro-logo-pending #profileView .logo-wrapper,
   z-index: 5;
   width: clamp(54px, 12vw, 68px);
   height: clamp(54px, 12vw, 68px);
+  padding: 0;
+  margin: 0;
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(1);
   display: flex;
@@ -226,16 +241,55 @@ body.intro-logo-pending #profileView .logo-wrapper,
   box-shadow:
     0 5px 14px rgba(0, 0, 0, 0.34),
     inset 0 2px 4px rgba(255, 224, 150, 0.38);
-  transition: transform 0.25s ease, opacity 0.22s ease;
+  cursor: default;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.25s ease, opacity 0.22s ease, filter 0.22s ease;
 }
 
-.intro-envelope-wrap.is-loading .env-seal {
-  animation: envSealPulse 1.5s ease-in-out infinite alternate;
+.env-seal:not(:disabled) {
+  cursor: pointer;
+}
+
+.intro-envelope-wrap.is-waiting-open:hover .env-seal:not(:disabled),
+.env-seal:not(:disabled):hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: brightness(1.08);
+}
+
+.env-seal:focus-visible {
+  outline: 3px solid #fce295;
+  outline-offset: 5px;
+}
+
+/* Vòng sáng lan tỏa quanh sáp khi chờ người dùng bấm */
+.env-seal::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #f2ca68;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-envelope-wrap.is-waiting-open .env-seal {
+  animation: envSealPulse 1.6s ease-in-out infinite alternate;
+}
+
+.intro-envelope-wrap.is-waiting-open .env-seal::after {
+  animation: envSealRipple 1.6s ease-out infinite;
 }
 
 .env-seal.is-broken {
   opacity: 0;
   transform: translate(-50%, -50%) scale(1.22);
+  animation: none !important;
+}
+
+.env-seal.is-broken::after {
+  animation: none !important;
+  opacity: 0;
 }
 
 .env-seal-inner {
@@ -250,18 +304,81 @@ body.intro-logo-pending #profileView .logo-wrapper,
   from {
     box-shadow:
       0 5px 14px rgba(0, 0, 0, 0.34),
-      0 0 0 0 rgba(212, 163, 89, 0.4),
+      0 0 0 0 rgba(242, 202, 104, 0.45),
       inset 0 2px 4px rgba(255, 224, 150, 0.38);
   }
   to {
     box-shadow:
       0 5px 14px rgba(0, 0, 0, 0.34),
-      0 0 0 10px rgba(212, 163, 89, 0),
-      inset 0 2px 4px rgba(255, 224, 150, 0.55);
+      0 0 16px 4px rgba(242, 202, 104, 0.48),
+      inset 0 2px 4px rgba(255, 224, 150, 0.58);
   }
 }
 
-/* Bản sao cố định để phóng to đúng 0.5s về kích thước thực của #profileView */
+@keyframes envSealRipple {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(1.52);
+  }
+}
+
+/* Bàn tay chỉ vào sáp niêm phong (xoay ngược -30° để luôn đứng thẳng theo màn hình) */
+.env-pointer-hand {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 8;
+  pointer-events: none;
+  transform: rotate(-30deg);
+}
+
+.env-pointer-motion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: translate3d(46px, 46px, 0);
+  transition: opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.env-pointer-hand.is-visible .env-pointer-motion {
+  opacity: 1;
+  animation: pointerBeckon 1.65s cubic-bezier(0.42, 0, 0.22, 1) infinite;
+}
+
+/* Neo đầu ngón trỏ (38.3%, 8.6% của SVG) đúng gốc (0,0) rồi xoay -42° chĩa vào tâm sáp */
+.env-pointer-svg {
+  display: block;
+  width: clamp(50px, 11vw, 64px);
+  height: clamp(50px, 11vw, 64px);
+  transform-origin: 38.3% 8.6%;
+  transform: translate(-38.3%, -8.6%) rotate(-42deg);
+  filter: drop-shadow(0 6px 10px rgba(15, 34, 54, 0.34));
+}
+
+@keyframes pointerBeckon {
+  0% {
+    transform: translate3d(46px, 46px, 0) scale(1);
+  }
+  38% {
+    transform: translate3d(14px, 14px, 0) scale(0.94);
+  }
+  52% {
+    transform: translate3d(14px, 14px, 0) scale(0.94);
+  }
+  86%, 100% {
+    transform: translate3d(46px, 46px, 0) scale(1);
+  }
+}
+
+/* Bản sao cố định phóng to đúng 0.5s về kích thước thực của #profileView */
 .intro-fixed-letter {
   position: fixed;
   z-index: 130;
@@ -276,7 +393,7 @@ body.intro-logo-pending #profileView .logo-wrapper,
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Animation đóng mộc ra Logo hiện tại (đồng bộ nhịp stampSlam + rung nhẹ từ Văn chỉ Hoàng gia) */
+/* Đóng mộc ra Logo hiện tại */
 #profileView .logo-wrapper.intro-logo-stamping {
   opacity: 1 !important;
   visibility: visible !important;
@@ -311,10 +428,9 @@ body.intro-logo-pending #profileView .logo-wrapper,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-envelope-wrap.is-loading .env-seal {
-    animation: none;
-  }
-
+  .intro-envelope-wrap.is-waiting-open .env-seal,
+  .intro-envelope-wrap.is-waiting-open .env-seal::after,
+  .env-pointer-hand.is-visible .env-pointer-motion,
   #profileView .logo-wrapper.intro-logo-stamping,
   #profileView.intro-card-shake {
     animation: none !important;

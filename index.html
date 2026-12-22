@@ -18,31 +18,94 @@
 
 <body class="intro-active intro-logo-pending">
 
-  <div class="intro-loader" id="introLoader" aria-hidden="true">
-    <div class="intro-envelope-wrap is-loading" id="introEnvelopeWrap">
-      <div class="intro-envelope" id="introEnvelope">
-        <div class="env-back"></div>
-        <div class="env-letter-mask" id="envLetterMask"></div>
+  <div class="intro-loader" id="introLoader">
+  <div class="intro-envelope-wrap is-pre-enter" id="introEnvelopeWrap">
+    <div class="intro-envelope" id="introEnvelope">
+      <div class="env-back" aria-hidden="true"></div>
+      <div class="env-letter-mask" id="envLetterMask" aria-hidden="true"></div>
 
-        <div class="env-front">
-          <div class="env-fold env-fold-left"></div>
-          <div class="env-fold env-fold-right"></div>
-          <div class="env-fold env-fold-bottom"></div>
-        </div>
+      <div class="env-front" aria-hidden="true">
+        <div class="env-fold env-fold-left"></div>
+        <div class="env-fold env-fold-right"></div>
+        <div class="env-fold env-fold-bottom"></div>
+      </div>
 
-        <div class="env-flap-stage" id="envFlapStage">
-          <div class="env-flap" id="envFlap">
-            <div class="env-flap-outer"></div>
-            <div class="env-flap-inner"></div>
-          </div>
-        </div>
-
-        <div class="env-seal" id="envSeal">
-          <span class="env-seal-inner">♠</span>
+      <div class="env-flap-stage" id="envFlapStage" aria-hidden="true">
+        <div class="env-flap" id="envFlap">
+          <div class="env-flap-outer"></div>
+          <div class="env-flap-inner"></div>
         </div>
       </div>
+
+      <button
+        type="button"
+        class="env-seal"
+        id="envSeal"
+        aria-label="Nhấn vào sáp niêm phong để mở thư"
+        title="Nhấn để mở thư"
+        disabled
+      >
+        <span class="env-seal-inner" aria-hidden="true">♠</span>
+      </button>
+
+      <!-- Bàn tay chỉ vào sáp niêm phong sau khi thư dừng -->
+      <span class="env-pointer-hand" id="envPointerHand" aria-hidden="true">
+        <span class="env-pointer-motion">
+          <svg
+            class="env-pointer-svg"
+            viewBox="0 0 64 64"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Găng tay trắng ngà kiểu cổ điển chỉ lên (được CSS xoay chéo vào tâm sáp) -->
+            <path
+              d="M19 50 C16 47, 13.5 41.5, 11.8 36 C10.4 31.5, 14.8 28.5, 18.2 32.5 L20 35 L20 10 A4.5 4.5 0 0 1 29 10 L29 26.5 C29 22, 36.5 22, 36.5 26.8 L36.5 28.5 C36.5 24, 43.5 24, 43.5 28.8 L43.5 31.2 C43.5 27.2, 49.5 28.2, 49.5 33.2 C50 40.5, 47.6 46.2, 43.8 50 Z"
+              fill="#fffdf5"
+              stroke="#132c45"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+            />
+            <!-- Đường phân tách các ngón tay co -->
+            <path
+              d="M29 26.5 L29 34 M36.5 28.5 L36.5 36 M43.5 31.2 L43.5 38"
+              fill="none"
+              stroke="#132c45"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <!-- Đường may trên mu găng tay -->
+            <path
+              d="M25.5 37 L24.5 45 M32.5 38.5 L32 45.5 M39.5 40 L39 45.5"
+              fill="none"
+              stroke="#c49d56"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              opacity="0.7"
+            />
+            <!-- Cổ tay xanh hoàng gia & nút vàng -->
+            <rect
+              x="17.2"
+              y="48.5"
+              width="28.4"
+              height="9.5"
+              rx="3"
+              fill="#1c4a78"
+              stroke="#132c45"
+              stroke-width="2.2"
+            />
+            <circle
+              cx="31.4"
+              cy="53.2"
+              r="2.5"
+              fill="#f3cf70"
+              stroke="#132c45"
+              stroke-width="1.2"
+            />
+          </svg>
+        </span>
+      </span>
     </div>
   </div>
+</div>
   <!-- Kho SVG filter & gradient -->
   <div id="slot-svg-defs" data-partial="partials/svg-defs.html"></div>
 
