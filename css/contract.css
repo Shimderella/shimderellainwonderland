@@ -624,3 +624,11 @@
   background: radial-gradient(circle at 35% 35%, #f3d27a, #d4a359);
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6);
 }
+/* Khóa tương tác ở vùng chữ ký tự động */
+#liveSignature {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  caret-color: transparent;
+  cursor: default;
+}

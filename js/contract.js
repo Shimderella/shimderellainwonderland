@@ -77,6 +77,19 @@ function updateDecreeDate() {
   dateEl.textContent = `Wonderland, ${formatted}`;
 }
 
+function extractSignatureFromEmail(emailValue) {
+  const raw = String(emailValue ?? "").trim();
+  const atIndex = raw.indexOf("@");
+  return atIndex === -1 ? raw : raw.slice(0, atIndex);
+}
+
+function syncSignatureFromEmail() {
+  const { emailInput, signatureInput } = getElements();
+  if (!signatureInput) return;
+
+  signatureInput.value = extractSignatureFromEmail(emailInput?.value);
+}
+
 function autoResizeTextarea(textarea) {
   if (!textarea) return;
   textarea.style.height = "auto";
@@ -157,11 +170,13 @@ function resetContractState({ resetFields = false } = {}) {
   els.statusStamp?.classList.remove("is-stamped", "is-stamping");
   els.sealPlaceholder?.classList.remove("is-hidden");
 
-  if (resetFields) {
+if (resetFields) {
     els.form?.reset();
     if (els.wishesInput) els.wishesInput.style.height = "";
     if (els.howInput) els.howInput.style.height = "";
   }
+
+  syncSignatureFromEmail();
 }
 
 function buildToastOptions(result) {
@@ -277,12 +292,14 @@ async function handleSubmit(event) {
     els.sendBtn.disabled = true;
   }
 
-  // Chụp lại nội dung trước khi khóa/xóa form sau hiệu ứng
+const emailValue = els.emailInput?.value ?? "";
+  syncSignatureFromEmail();
+
   const formData = {
-    email: els.emailInput?.value ?? "",
+    email: emailValue,
     wishes: els.wishesInput?.value ?? "",
     how: els.howInput?.value ?? "",
-    signature: els.signatureInput?.value ?? "",
+    signature: extractSignatureFromEmail(emailValue),
     dateText: els.dateEl?.textContent ?? "",
     honey: els.honeyInput?.value ?? "",
   };
@@ -324,11 +341,33 @@ async function handleSubmit(event) {
 
 export function initContract() {
   if (isInitialized) return;
-  const { backdrop, closeBtn, form, emailInput, wishesInput, howInput } = getElements();
+  const {
+    backdrop,
+    closeBtn,
+    form,
+    emailInput,
+    wishesInput,
+    howInput,
+    signatureInput,
+  } = getElements();
   if (!backdrop || !form) return;
 
   isInitialized = true;
   updateDecreeDate();
+
+  if (signatureInput) {
+    signatureInput.readOnly = true;
+    signatureInput.tabIndex = -1;
+    signatureInput.setAttribute("aria-readonly", "true");
+    signatureInput.addEventListener("focus", () => signatureInput.blur());
+  }
+
+  const handleEmailChange = () => {
+    syncSignatureFromEmail();
+    clearStatus();
+  };
+
+  syncSignatureFromEmail();
 
   form.addEventListener("submit", handleSubmit);
 
@@ -336,14 +375,12 @@ export function initContract() {
     closeContractModal();
   });
 
-  // Đóng khi bấm nền tối ngoài tờ văn chỉ (chỉ khi không đang chạy hoạt cảnh phong bì)
   backdrop.addEventListener("click", (event) => {
     if (event.target === backdrop && !isSubmitting && !isEnvelopeStageOpen()) {
       closeContractModal();
     }
   });
 
-  // Tự mở rộng chiều cao theo dòng kẻ giấy cổ & xóa thông báo lỗi cũ khi sửa
   for (const field of [wishesInput, howInput]) {
     field?.addEventListener("input", () => {
       autoResizeTextarea(field);
@@ -351,7 +388,8 @@ export function initContract() {
     });
   }
 
-  emailInput?.addEventListener("input", clearStatus);
+  emailInput?.addEventListener("input", handleEmailChange);
+  emailInput?.addEventListener("change", handleEmailChange);
 
   window.addEventListener("resize", () => {
     if (isContractModalOpen()) {
