@@ -91,19 +91,40 @@ body.intro-logo-pending #profileView .logo-wrapper,
   border-radius: 10px;
 }
 
+/* Mặt sau bao thư: bàn cờ phẳng, không đổ bóng khi đang đóng */
 .env-back {
   position: absolute;
   inset: 0;
   z-index: 1;
   border-radius: 10px;
   border: 2px solid #cfa055;
+  overflow: hidden;
   background-color: #ffffff;
-  background-image:
-    linear-gradient(180deg, rgba(16, 42, 68, 0.2) 0%, rgba(16, 42, 68, 0.04) 100%),
-    repeating-conic-gradient(#25619d 0% 25%, #ffffff 0% 50%);
-  background-size: 100% 100%, 28px 28px;
-  background-position: 0 0, top center;
-  box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.18);
+  background-image: repeating-conic-gradient(#25619d 0% 25%, #ffffff 0% 50%);
+  background-size: 28px 28px;
+  background-position: top center;
+}
+
+/* Lớp bóng lòng bao thư: ẩn lúc đầu để không tạo cảm giác đã mở */
+.env-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 42, 68, 0.22) 0%,
+    rgba(16, 42, 68, 0.05) 60%,
+    rgba(16, 42, 68, 0) 100%
+  );
+  box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.45s ease;
+}
+
+/* Chỉ hiện bóng khi người dùng bấm mở thư (js/intro-loader.js thêm .is-open vào .env-flap) */
+.intro-envelope:has(.env-flap.is-open) .env-back::after {
+  opacity: 1;
 }
 
 .env-letter-mask {
@@ -206,6 +227,7 @@ body.intro-logo-pending #profileView .logo-wrapper,
 
 /* Mặt ngoài khi đóng: bàn cờ ô vuông xanh trắng, bỏ filter để không lỗi lớp 3D */
 .env-flap-outer {
+  z-index: 2;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform: rotateX(0deg) translateZ(1px);
   border-top: 2px solid #d4a359;
@@ -224,6 +246,7 @@ body.intro-logo-pending #profileView .logo-wrapper,
 
 /* Mặt trong khi mở: cùng họa tiết bàn cờ, lật ngược lên khớp đường gấp với .env-back */
 .env-flap-inner {
+  z-index: 1;
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
   transform: rotateX(180deg) translateZ(1px);
   border-radius: 0 0 10px 10px;
