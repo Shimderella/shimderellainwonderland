@@ -2,7 +2,7 @@
 
 // Địa chỉ email dự phòng (cho nút mailto:) & URL Google Apps Script Web App (/exec)
 export const CONTACT_EMAIL = "shimderella@shimderella.moe"; // Hoặc shimderella@shimderella.moe nếu đã trỏ về Gmail
-export const MAIL_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxc_hhT1HiuBLl137Awe8L-IX0OrbgYJbvfH1e-tZ5PJI6uWNb3vjv8iekZT8zBLY1K/exec";
+export const MAIL_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwv59mMMSqifTocfAbnaTF48EqPiYaKaEMeMdcL9rybZVUsXKLMrXpWBgkD9ufQkuw/exec";
 
 export const MAIL_DEFAULTS = {
   subject: "New Landlord Contract — Wonderland Imperial Citadel",
