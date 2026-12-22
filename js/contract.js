@@ -1,6 +1,4 @@
-// Điều phối Văn chỉ Hoàng gia: kiểm tra form, tự động điền chữ ký từ email,
-// đóng dấu mộc, gửi mail nền & chạy hiệu ứng phong bì
-import { CONTACT_EMAIL } from "./config.js";
+// Điều phối Văn chỉ Hoàng gia: kiểm tra form, đóng dấu mộc, gửi mail nền & chạy hiệu ứng phong bì
 import { sendContractMail } from "./contract-mail.js";
 import {
   playEnvelopeSequence,
@@ -181,13 +179,12 @@ function resetContractState({ resetFields = false } = {}) {
   syncSignatureFromEmail();
 }
 
-// Gửi thành công thì không hiện bảng thông báo; chỉ hiện cảnh báo nếu gửi lỗi
 function buildToastOptions(result) {
   if (result?.ok) return null;
 
   if (result?.needsActivation) {
     return {
-      message: "Cần xác nhận kích hoạt dịch vụ gửi mail lần đầu trong hộp thư nhận.",
+      message: "Cần xác nhận kích hoạt FormSubmit trong hộp thư nhận mail lần đầu.",
       type: "warning",
       link: {
         href: result.mailtoHref,
@@ -206,7 +203,7 @@ function buildToastOptions(result) {
     message: `${reasonText} Bạn có thể gửi trực tiếp qua ứng dụng email:`,
     type: "warning",
     link: {
-      href: result?.mailtoHref || `mailto:${CONTACT_EMAIL}`,
+      href: result?.mailtoHref || "mailto:shimderella@shimderella.moe",
       label: "Mở ứng dụng email",
     },
     duration: 0,
@@ -252,6 +249,7 @@ export function openContractModal() {
   backdrop.classList.remove("hidden");
   backdrop.scrollTop = 0;
 
+  // Chờ 1 khung hình để đo chiều cao chính xác sau khi bỏ .hidden
   requestAnimationFrame(() => {
     syncTextareaHeights();
     syncSignatureFromEmail();
@@ -295,6 +293,7 @@ async function handleSubmit(event) {
     els.sendBtn.disabled = true;
   }
 
+  // Chụp lại nội dung trước khi khóa/xóa form sau hiệu ứng
   const emailValue = els.emailInput?.value ?? "";
   syncSignatureFromEmail();
 
@@ -307,6 +306,7 @@ async function handleSubmit(event) {
     honey: els.honeyInput?.value ?? "",
   };
 
+  // Gửi email nền ngay lập tức, đồng thời chạy hiệu ứng đóng dấu -> gấp -> phong bì
   const mailPromise = sendContractMail(formData);
   triggerStampAnimation();
 
@@ -314,6 +314,7 @@ async function handleSubmit(event) {
   const shouldContinue = await waitStampHold(holdMs, sessionId);
 
   if (!shouldContinue) {
+    // Người dùng đã đóng văn chỉ giữa nhịp đóng dấu; chỉ báo nếu gửi lỗi
     mailPromise.then((result) => {
       const options = buildToastOptions(result);
       if (options) {
@@ -325,6 +326,7 @@ async function handleSubmit(event) {
 
   const envelopePromise = playEnvelopeSequence(els.parchment);
 
+  // Chờ phong bì bay xong; gửi thành công thì không hiện bảng thông báo
   mailPromise.then((result) => {
     const options = buildToastOptions(result);
     if (options) {
@@ -334,6 +336,7 @@ async function handleSubmit(event) {
 
   await envelopePromise;
 
+  // Khi phong bì kết thúc (hoặc bị đóng bằng nút ✕), thu gọn văn chỉ và xóa trắng form cũ
   if (sessionId === activeSessionId) {
     closeContractModal({ resetFields: true });
   }
@@ -375,12 +378,14 @@ export function initContract() {
     closeContractModal();
   });
 
+  // Đóng khi bấm nền tối ngoài tờ văn chỉ (chỉ khi không đang chạy hoạt cảnh phong bì)
   backdrop.addEventListener("click", (event) => {
     if (event.target === backdrop && !isSubmitting && !isEnvelopeStageOpen()) {
       closeContractModal();
     }
   });
 
+  // Tự mở rộng chiều cao theo dòng kẻ giấy cổ & xóa thông báo lỗi cũ khi sửa
   for (const field of [wishesInput, howInput]) {
     field?.addEventListener("input", () => {
       autoResizeTextarea(field);

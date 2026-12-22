@@ -24,7 +24,7 @@ export const BUILDINGS = {
     ],
     actions: [
       {
-        label: "Open GitHub Library",
+        label: "Check Wanderer Library out!!",
         // Đối chiếu và thay bằng đúng link GitHub trong file map.js gốc của bạn
         href: "https://github.com/shimderella",
         external: true,
