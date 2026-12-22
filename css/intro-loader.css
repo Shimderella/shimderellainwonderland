@@ -97,8 +97,13 @@ body.intro-logo-pending #profileView .logo-wrapper,
   z-index: 1;
   border-radius: 10px;
   border: 2px solid #cfa055;
-  background: linear-gradient(160deg, #1b436a 0%, #102a44 100%);
-  box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.28);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, rgba(16, 42, 68, 0.2) 0%, rgba(16, 42, 68, 0.04) 100%),
+    repeating-conic-gradient(#25619d 0% 25%, #ffffff 0% 50%);
+  background-size: 100% 100%, 28px 28px;
+  background-position: 0 0, top center;
+  box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.18);
 }
 
 .env-letter-mask {
@@ -147,17 +152,17 @@ body.intro-logo-pending #profileView .logo-wrapper,
 
 .env-fold-left {
   background: linear-gradient(135deg, #f8efd9 0%, #ead8b0 100%);
-  clip-path: polygon(0 0, 54% 52%, 0 100%);
+  clip-path: polygon(0 0, 51.5% 51.5%, 0 100%);
 }
 
 .env-fold-right {
   background: linear-gradient(225deg, #f4e8cc 0%, #e4cf9f 100%);
-  clip-path: polygon(100% 0, 100% 100%, 46% 52%);
+  clip-path: polygon(100% 0, 100% 100%, 48.5% 51.5%);
 }
 
 .env-fold-bottom {
   background: linear-gradient(180deg, #fbf4e4 0%, #ede0bf 100%);
-  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  clip-path: polygon(0 100%, 50% 49.5%, 100% 100%);
   filter: drop-shadow(0 -2px 3px rgba(31, 78, 121, 0.14));
 }
 
@@ -179,7 +184,7 @@ body.intro-logo-pending #profileView .logo-wrapper,
   top: 0;
   left: 0;
   width: 100%;
-  height: 58%;
+  height: 50%;
   transform-origin: top center;
   transform-style: preserve-3d;
   transform: rotateX(0deg);
@@ -194,37 +199,45 @@ body.intro-logo-pending #profileView .logo-wrapper,
 .env-flap-inner {
   position: absolute;
   inset: 0;
+  box-sizing: border-box;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-/* Mặt ngoài khi đóng: cạnh đáy gắn trên mép bao thư, mũi nhọn chúc xuống */
+/* Mặt ngoài khi đóng: bàn cờ ô vuông xanh trắng, bỏ filter để không lỗi lớp 3D */
 .env-flap-outer {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform: rotateX(0deg) translateZ(0.5px);
-  background: linear-gradient(180deg, #fffaf0 0%, #efe1be 100%);
-  filter: drop-shadow(0 4px 6px rgba(31, 78, 121, 0.18));
+  transform: rotateX(0deg) translateZ(1px);
+  border-top: 2px solid #d4a359;
+  border-left: 2px solid #d4a359;
+  border-right: 2px solid #d4a359;
+  border-radius: 10px 10px 0 0;
+  background-color: #ffffff;
+  background-image: repeating-conic-gradient(
+    #25619d 0% 25%,
+    #ffffff 0% 50%
+  );
+  background-size: 28px 28px;
+  background-position: top center;
 }
 
-.env-flap-outer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(1.5% 2%, 98.5% 2%, 50% 95%);
-  background: linear-gradient(180deg, #fffcf4 0%, #f1e3c0 100%);
-}
 
-/* Mặt trong khi mở: đảo Y của clip-path để khi lật 180° cạnh đáy bám khít mép bao thư, đỉnh nhọn hướng lên trên */
+/* Mặt trong khi mở: cùng họa tiết bàn cờ, lật ngược lên khớp đường gấp với .env-back */
 .env-flap-inner {
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
-  transform: rotateX(180deg) translateZ(0.5px);
-  background: linear-gradient(180deg, #245787 0%, #13314e 100%);
+  transform: rotateX(180deg) translateZ(1px);
+  border-radius: 0 0 10px 10px;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, rgba(16, 42, 68, 0.14) 0%, rgba(16, 42, 68, 0) 72%),
+    repeating-conic-gradient(#25619d 0% 25%, #ffffff 0% 50%);
+  background-size: 100% 100%, 28px 28px;
+  background-position: 0 0, bottom center;
 }
-
 /* Dấu sáp niêm phong (nút bấm mở thư) */
 .env-seal {
   position: absolute;
-  top: 56%;
+  top: 50%;
   left: 50%;
   z-index: 5;
   width: clamp(54px, 12vw, 68px);
@@ -329,7 +342,7 @@ body.intro-logo-pending #profileView .logo-wrapper,
 /* Bàn tay chỉ vào sáp niêm phong (xoay ngược -30° để luôn đứng thẳng theo màn hình) */
 .env-pointer-hand {
   position: absolute;
-  top: 56%;
+  top: 50%;
   left: 50%;
   width: 0;
   height: 0;
