@@ -1,16 +1,48 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shimderella in Wonderland</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Charmonman:wght@400;700&family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Charmonman:wght@400;700&family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/intro-loader.css" />
+
 </head>
-<body>
+
+<body class="intro-active intro-logo-pending">
+
+  <div class="intro-loader" id="introLoader" aria-hidden="true">
+    <div class="intro-envelope-wrap is-loading" id="introEnvelopeWrap">
+      <div class="intro-envelope" id="introEnvelope">
+        <div class="env-back"></div>
+        <div class="env-letter-mask" id="envLetterMask"></div>
+
+        <div class="env-front">
+          <div class="env-fold env-fold-left"></div>
+          <div class="env-fold env-fold-right"></div>
+          <div class="env-fold env-fold-bottom"></div>
+        </div>
+
+        <div class="env-flap-stage" id="envFlapStage">
+          <div class="env-flap" id="envFlap">
+            <div class="env-flap-outer"></div>
+            <div class="env-flap-inner"></div>
+          </div>
+        </div>
+
+        <div class="env-seal" id="envSeal">
+          <span class="env-seal-inner">♠</span>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- Kho SVG filter & gradient -->
   <div id="slot-svg-defs" data-partial="partials/svg-defs.html"></div>
 
@@ -27,5 +59,7 @@
   <div id="slot-rabbit-transition" data-partial="partials/rabbit-transition.html"></div>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/intro-loader.js"></script>
 </body>
+
 </html>

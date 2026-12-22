@@ -1,0 +1,322 @@
+/* ===== ANIMATION LOADING: BAO THƯ 30° -> MỞ -> PROFILE PHÓNG TO 0.5S -> ĐÓNG MỘC LOGO ===== */
+
+/* Ẩn profile tạm thời (giữ nguyên layout để đo chính xác tọa độ/kích thước) */
+body.intro-active {
+  overflow: hidden;
+}
+
+body.intro-active #profileView {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Giấu Logo trước khoảnh khắc đóng mộc */
+body.intro-logo-pending #profileView .logo-wrapper,
+.intro-profile-clone .logo-wrapper {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Lớp phủ trong suốt để giữ nguyên nền hiện tại của trang */
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.intro-envelope-wrap {
+  position: relative;
+  width: min(82vw, 460px);
+  aspect-ratio: 3 / 2;
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0) rotate(30deg) scale(1);
+  filter: drop-shadow(0 28px 42px rgba(21, 46, 72, 0.28));
+  will-change: transform, opacity;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+/* Trạng thái chờ load: nghiêng đúng 30° về bên phải */
+.intro-envelope-wrap.is-loading {
+  transform: translate3d(0, 0, 0) rotate(30deg) scale(1);
+}
+
+/* Xoay thẳng về vuông góc */
+.intro-envelope-wrap.is-straight {
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+/* Dịch nhẹ xuống khi bức thư bay lên để không chạm mép trên màn hình */
+.intro-envelope-wrap.is-lowered {
+  transform: translate3d(0, var(--env-shift-y, 15vh), 0) rotate(0deg) scale(1);
+  transition:
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease;
+}
+
+/* Hạ xuống và tan biến khi bức thư phóng to 0.5s */
+.intro-envelope-wrap.is-dismissing {
+  transform: translate3d(0, calc(var(--env-shift-y, 15vh) + 24vh), 0) rotate(0deg) scale(0.9);
+  opacity: 0;
+  transition:
+    transform 0.46s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s ease;
+}
+
+.intro-envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* Mặt sau & lớp lót xanh hoàng gia bên trong bao thư */
+.env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 10px;
+  border: 2px solid #cfa055;
+  background: linear-gradient(160deg, #1b436a 0%, #102a44 100%);
+  box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.28);
+}
+
+/* Ngăn chứa profile nhỏ: cắt phần dưới đáy bao thư, cho phép bay thoải mái lên trên */
+.env-letter-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: inset(-160vh -60vw 2px -60vw);
+}
+
+/* Bản sao profile nhỏ bên trong bao thư */
+.intro-mini-letter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0 !important;
+  opacity: 0;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(var(--peek-scale, 0.3));
+  pointer-events: none !important;
+  will-change: transform, opacity;
+}
+
+.intro-mini-letter.is-visible {
+  opacity: 1;
+}
+
+.intro-mini-letter.is-flying-out {
+  transform: translate(-50%, calc(-50% - var(--lift-px, 240px))) scale(var(--peek-scale, 0.3));
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Túi trước bao thư: 2 cánh bên và cánh đáy tam giác */
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #d4a359;
+  pointer-events: none;
+}
+
+.env-fold {
+  position: absolute;
+  inset: 0;
+}
+
+.env-fold-left {
+  background: linear-gradient(135deg, #f8efd9 0%, #ead8b0 100%);
+  clip-path: polygon(0 0, 54% 52%, 0 100%);
+}
+
+.env-fold-right {
+  background: linear-gradient(225deg, #f4e8cc 0%, #e4cf9f 100%);
+  clip-path: polygon(100% 0, 100% 100%, 46% 52%);
+}
+
+.env-fold-bottom {
+  background: linear-gradient(180deg, #fbf4e4 0%, #ede0bf 100%);
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  filter: drop-shadow(0 -2px 3px rgba(31, 78, 121, 0.14));
+}
+
+/* Nắp trên mở 3D */
+.env-flap-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.env-flap-stage.is-flap-behind {
+  z-index: 0;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transition: transform 0.62s cubic-bezier(0.32, 0.08, 0.22, 1);
+}
+
+.env-flap.is-open {
+  transform: rotateX(180deg);
+}
+
+.env-flap-outer,
+.env-flap-inner {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.env-flap-outer {
+  background: linear-gradient(180deg, #fffaf0 0%, #efe1be 100%);
+  filter: drop-shadow(0 4px 6px rgba(31, 78, 121, 0.18));
+}
+
+.env-flap-outer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(1.5% 2%, 98.5% 2%, 50% 95%);
+  background: linear-gradient(180deg, #fffcf4 0%, #f1e3c0 100%);
+}
+
+.env-flap-inner {
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg, #163757 0%, #245787 100%);
+}
+
+/* Dấu sáp niêm phong ở mũi nắp */
+.env-seal {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  z-index: 5;
+  width: clamp(54px, 12vw, 68px);
+  height: clamp(54px, 12vw, 68px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 30%, #b8322b 0%, #8f1d18 68%, #63110d 100%);
+  border: 3px solid #e6c274;
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.34),
+    inset 0 2px 4px rgba(255, 224, 150, 0.38);
+  transition: transform 0.25s ease, opacity 0.22s ease;
+}
+
+.intro-envelope-wrap.is-loading .env-seal {
+  animation: envSealPulse 1.5s ease-in-out infinite alternate;
+}
+
+.env-seal.is-broken {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.22);
+}
+
+.env-seal-inner {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  color: #f6d784;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes envSealPulse {
+  from {
+    box-shadow:
+      0 5px 14px rgba(0, 0, 0, 0.34),
+      0 0 0 0 rgba(212, 163, 89, 0.4),
+      inset 0 2px 4px rgba(255, 224, 150, 0.38);
+  }
+  to {
+    box-shadow:
+      0 5px 14px rgba(0, 0, 0, 0.34),
+      0 0 0 10px rgba(212, 163, 89, 0),
+      inset 0 2px 4px rgba(255, 224, 150, 0.55);
+  }
+}
+
+/* Bản sao cố định để phóng to đúng 0.5s về kích thước thực của #profileView */
+.intro-fixed-letter {
+  position: fixed;
+  z-index: 130;
+  margin: 0 !important;
+  transform-origin: center center;
+  pointer-events: none !important;
+  will-change: transform;
+}
+
+.intro-fixed-letter.is-expanding {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Animation đóng mộc ra Logo hiện tại (đồng bộ nhịp stampSlam + rung nhẹ từ Văn chỉ Hoàng gia) */
+#profileView .logo-wrapper.intro-logo-stamping {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: profileLogoStampSlam 0.44s cubic-bezier(0.2, 0.9, 0.25, 1.08) forwards;
+}
+
+#profileView.intro-card-shake {
+  animation: profileCardImpactShake 0.3s ease-out;
+}
+
+@keyframes profileLogoStampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.35) rotate(-26deg);
+  }
+  65% {
+    opacity: 0.96;
+    transform: scale(0.93) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes profileCardImpactShake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2.5px, 2.5px); }
+  50%  { transform: translate(2.5px, -1.5px); }
+  75%  { transform: translate(-1px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-envelope-wrap.is-loading .env-seal {
+    animation: none;
+  }
+
+  #profileView .logo-wrapper.intro-logo-stamping,
+  #profileView.intro-card-shake {
+    animation: none !important;
+  }
+}
