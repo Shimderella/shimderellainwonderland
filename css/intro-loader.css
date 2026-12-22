@@ -198,7 +198,12 @@ body.intro-logo-pending #profileView .logo-wrapper,
   pointer-events: none;
 }
 
-/* 2 bóng dọc đường giao điểm nằm trên 2 tam giác vàng khi bao thư đóng */
+/* Đảm bảo thứ tự lớp: 2 tam giác bên (1) -> 2 bóng đổ mép (2) -> tam giác đáy (3) */
+.env-fold-left,
+.env-fold-right {
+  z-index: 1;
+}
+
 .env-front::before,
 .env-front::after {
   content: "";
@@ -209,34 +214,33 @@ body.intro-logo-pending #profileView .logo-wrapper,
   opacity: 1;
   transition: opacity 0.28s ease;
 }
-
-/* Bóng trên tam giác vàng bên trái */
+/* Bóng đổ mạnh trên tam giác vàng bên trái */
 .env-front::before {
-  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  clip-path: polygon(0 0, 51.5% 51.5%, 0 100%);
   background-image: linear-gradient(
     213.69deg,
-    transparent 49.95%,
-    rgba(19, 44, 72, 0.28) 50%,
-    rgba(19, 44, 72, 0.14) 50.9%,
-    rgba(19, 44, 72, 0.05) 52.1%,
-    rgba(19, 44, 72, 0) 53.6%
+    transparent 49.7%,
+    rgba(20, 32, 48, 0.56) 50%,
+    rgba(20, 32, 48, 0.38) 50.9%,
+    rgba(20, 32, 48, 0.21) 52.4%,
+    rgba(20, 32, 48, 0.09) 54.8%,
+    rgba(20, 32, 48, 0) 58%
   );
 }
-
-/* Bóng trên tam giác vàng bên phải */
+/* Bóng đổ mạnh trên tam giác vàng bên phải */
 .env-front::after {
-  clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+  clip-path: polygon(100% 0, 100% 100%, 48.5% 51.5%);
   background-image: linear-gradient(
     146.31deg,
-    transparent 49.95%,
-    rgba(19, 44, 72, 0.28) 50%,
-    rgba(19, 44, 72, 0.14) 50.9%,
-    rgba(19, 44, 72, 0.05) 52.1%,
-    rgba(19, 44, 72, 0) 53.6%
+    transparent 49.7%,
+    rgba(20, 32, 48, 0.56) 50%,
+    rgba(20, 32, 48, 0.38) 50.9%,
+    rgba(20, 32, 48, 0.21) 52.4%,
+    rgba(20, 32, 48, 0.09) 54.8%,
+    rgba(20, 32, 48, 0) 58%
   );
 }
-
-/* Khi thư mở ra thì tắt 2 bóng khỏi 2 tam giác vàng */
+/* Khi thư mở ra thì ẩn 2 bóng khỏi 2 tam giác vàng như cũ */
 .intro-envelope:has(.env-flap.is-open) .env-front::before,
 .intro-envelope:has(.env-flap.is-open) .env-front::after {
   opacity: 0;
@@ -407,12 +411,33 @@ body.intro-logo-pending #profileView .logo-wrapper,
   opacity: 0;
 }
 
-.env-seal-inner {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
-  color: #f6d784;
-  line-height: 1;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+/* Logo tròn nằm gọn trong lòng sáp đỏ, giữ lại viền sáp và khung vàng bên ngoài */
+.env-seal-logo-wrap {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf8;
+  box-shadow:
+    0 0 0 1.5px rgba(230, 194, 116, 0.78),
+    0 1px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.env-seal-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  /* Giữ cùng độ căn chỉnh như .personal-logo trong css/profile.css */
+  transform: translate(-1.2%, -3%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 @keyframes envSealPulse {
