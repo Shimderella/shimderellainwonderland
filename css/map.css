@@ -313,3 +313,95 @@
     animation: none;
   }
 }
+
+/* ===== SỬA LỖI LỆCH LỚP BẢN ĐỒ & HỞ VIỀN TRÊN ĐIỆN THOẠI ===== */
+.map-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.map-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #132536;
+}
+
+.map-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+#mapCanvas {
+  position: relative;
+  flex: 0 0 auto;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  line-height: 0;
+  transform-origin: center center;
+}
+
+#mapCanvas .map-base,
+#mapCanvas .map-layer,
+#mapCanvas .layer-citadel,
+#mapCanvas .layer-library {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  object-fit: fill !important;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#mapCanvas .map-base {
+  position: relative !important;
+  z-index: 1;
+}
+
+#mapCanvas .map-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#mapCanvas .map-hotspots {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 5;
+}

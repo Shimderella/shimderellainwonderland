@@ -372,6 +372,7 @@ export function initMapTouch() {
   }
 
   window.addEventListener("resize", syncMapCoverSize);
+  window.visualViewport?.addEventListener("resize", syncMapCoverSize);
   window.addEventListener("orientationchange", syncMapCoverSize);
   mapBase?.addEventListener("load", syncMapCoverSize);
 
