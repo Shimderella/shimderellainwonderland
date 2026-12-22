@@ -122,6 +122,38 @@ body.intro-logo-pending #profileView .logo-wrapper,
   transition: opacity 0.45s ease;
 }
 
+/* 2 bóng dọc mép trong tam giác xanh: ẩn khi đóng, chỉ hiện khi thư mở */
+.env-back::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(
+      33.69deg,
+      transparent 49.95%,
+      rgba(10, 28, 48, 0.36) 50%,
+      rgba(10, 28, 48, 0.18) 51%,
+      rgba(10, 28, 48, 0.06) 52.4%,
+      rgba(10, 28, 48, 0) 54%
+    ),
+    linear-gradient(
+      326.31deg,
+      transparent 49.95%,
+      rgba(10, 28, 48, 0.36) 50%,
+      rgba(10, 28, 48, 0.18) 51%,
+      rgba(10, 28, 48, 0.06) 52.4%,
+      rgba(10, 28, 48, 0) 54%
+    );
+  transition: opacity 0.4s ease 0.1s;
+}
+
+.intro-envelope:has(.env-flap.is-open) .env-back::before {
+  opacity: 1;
+}
+
+
 /* Chỉ hiện bóng khi người dùng bấm mở thư (js/intro-loader.js thêm .is-open vào .env-flap) */
 .intro-envelope:has(.env-flap.is-open) .env-back::after {
   opacity: 1;
@@ -166,6 +198,51 @@ body.intro-logo-pending #profileView .logo-wrapper,
   pointer-events: none;
 }
 
+/* 2 bóng dọc đường giao điểm nằm trên 2 tam giác vàng khi bao thư đóng */
+.env-front::before,
+.env-front::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+}
+
+/* Bóng trên tam giác vàng bên trái */
+.env-front::before {
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  background-image: linear-gradient(
+    213.69deg,
+    transparent 49.95%,
+    rgba(19, 44, 72, 0.28) 50%,
+    rgba(19, 44, 72, 0.14) 50.9%,
+    rgba(19, 44, 72, 0.05) 52.1%,
+    rgba(19, 44, 72, 0) 53.6%
+  );
+}
+
+/* Bóng trên tam giác vàng bên phải */
+.env-front::after {
+  clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+  background-image: linear-gradient(
+    146.31deg,
+    transparent 49.95%,
+    rgba(19, 44, 72, 0.28) 50%,
+    rgba(19, 44, 72, 0.14) 50.9%,
+    rgba(19, 44, 72, 0.05) 52.1%,
+    rgba(19, 44, 72, 0) 53.6%
+  );
+}
+
+/* Khi thư mở ra thì tắt 2 bóng khỏi 2 tam giác vàng */
+.intro-envelope:has(.env-flap.is-open) .env-front::before,
+.intro-envelope:has(.env-flap.is-open) .env-front::after {
+  opacity: 0;
+}
+
+
 .env-fold {
   position: absolute;
   inset: 0;
@@ -181,7 +258,9 @@ body.intro-logo-pending #profileView .logo-wrapper,
   clip-path: polygon(100% 0, 100% 100%, 48.5% 51.5%);
 }
 
+/* Giữ cánh đáy nằm gọn trên 2 cánh bên và lớp bóng mép */
 .env-fold-bottom {
+  z-index: 3;
   background: linear-gradient(180deg, #fbf4e4 0%, #ede0bf 100%);
   clip-path: polygon(0 100%, 50% 49.5%, 100% 100%);
   filter: drop-shadow(0 -2px 3px rgba(31, 78, 121, 0.14));
