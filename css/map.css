@@ -1,15 +1,16 @@
-/* ===== MÀN HÌNH 2: BẢN ĐỒ 3 LỚP PNG TOÀN MÀN HÌNH ===== */
+/* ===== MÀN HÌNH 2: BẢN ĐỒ 3 LỚP PNG PHỦ KÍN MÀN HÌNH ===== */
 .map-view {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: transparent;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  z-index: 20;
+  overflow: hidden;
 }
 
+/* --- Thanh tiêu đề phía trên --- */
 .map-hud {
   position: relative;
   display: flex;
@@ -53,57 +54,95 @@
   color: #f3d27a;
   letter-spacing: 2px;
   white-space: nowrap;
+  pointer-events: none;
 }
 
+/* --- Khung chứa & vùng cắt (viewport) bản đồ --- */
 .map-stage-wrap {
   position: relative;
   flex: 1;
+  min-height: 0;
   width: 100%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  background: transparent;
+  background: #132536;
 }
 
 .map-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
+.map-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+/* --- Khung bản đồ (width/height được js/map-touch.js tính đúng tỷ lệ cover-fit) --- */
 .map-canvas {
   position: relative;
-  display: inline-block;
+  flex: 0 0 auto;
   line-height: 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: center center;
+  will-change: transform;
   user-select: none;
-  border-inline: 2px solid rgba(212, 163, 89, 0.65);
-  box-shadow: 0 0 36px rgba(31, 78, 121, 0.24);
-  transform: scale(1.06);
-  filter: brightness(0.95);
-  transition:
-    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 1.1s ease;
+  -webkit-user-select: none;
 }
 
+/* Không dùng "forwards" để sau khi mở màn xong không khóa inline transform của pan/zoom */
 .map-canvas.map-revealed {
-  transform: scale(1);
-  filter: brightness(1);
+  animation: mapRevealCover 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mapRevealCover {
+  from {
+    transform: scale(1.05);
+    filter: brightness(0.94);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* --- Các lớp ảnh bản đồ luôn bám sát 100% khung .map-canvas --- */
+.map-base,
+.map-layer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .map-base {
-  display: block;
-  max-width: 100vw;
-  max-height: calc(100vh - 58px);
-  width: auto;
-  height: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .map-layer {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 2;
   object-fit: contain;
   pointer-events: none;
   filter: none;
@@ -176,6 +215,7 @@
   }
 }
 
+/* --- Vùng bấm SVG (đặt trên lớp khí quyển .map-atmosphere ở z-index: 4) --- */
 .map-hotspots {
   position: absolute;
   inset: 0;
@@ -191,10 +231,42 @@
   outline: none;
 }
 
-.hotspot-unknown:hover {
+.hotspot-unknown:hover,
+.hotspot-unknown:focus-visible {
   fill: rgba(255, 248, 214, 0.08);
 }
 
+/* Ẩn lớp màn mây cũ nếu còn tồn tại trong HTML */
 .cloud-curtain {
   display: none;
+}
+
+/* --- Tối ưu thanh tiêu đề trên màn hình nhỏ --- */
+@media (max-width: 640px) {
+  .map-hud {
+    padding: 0 12px;
+    height: 54px;
+  }
+
+  .back-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .map-title-badge {
+    font-size: 0.84rem;
+    letter-spacing: 1.2px;
+    left: auto;
+    right: 12px;
+    transform: none;
+  }
+}
+
+/* --- Chế độ giảm chuyển động --- */
+@media (prefers-reduced-motion: reduce) {
+  .map-canvas.map-revealed,
+  .map-layer.layer-citadel.is-active,
+  .map-layer.layer-library.is-active {
+    animation: none;
+  }
 }
